@@ -1,0 +1,22 @@
+[theme]
+base = "dark"
+primaryColor = "#579c43"
+backgroundColor = "#080b08"
+secondaryBackgroundColor = "#101510"
+textColor = "#e8ede5"
+linkColor = "#f3c64f"
+borderColor = "#2a3827"
+baseRadius = "small"
+showWidgetBorder = true
+showSidebarBorder = true
+font = "Google Sans:https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap"
+headingFont = "Google Sans:https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap"
+
+[theme.sidebar]
+backgroundColor = "#0b100b"
+secondaryBackgroundColor = "#121a12"
+textColor = "#e8ede5"
+borderColor = "#2a3827"
+
+[browser]
+gatherUsageStats = false

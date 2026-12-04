@@ -1,10 +1,10 @@
 # Harshad Kakde — GTA San Andreas Developer Portfolio
 
-An interactive, GTA San Andreas-inspired developer portfolio built for **Harshad Kakde** (B.Tech AIML Student & Developer), featuring a classic Grove Street HUD, keyboard-accessible game menu, animated skill stats, mission cards, academic timeline, certifications, and direct contact channels.
+An interactive, GTA San Andreas-inspired developer portfolio built for **Harshad Kakde** (B.Tech AIML Student & Developer), featuring **Google Sans** typography, a Grove Street HUD, looped background audio (`0:15`–`0:45`), animated skill stats, mission cards, academic timeline, certifications, and direct contact channels.
 
-## Live Demo
+## Deployment Platform
 
-- **Live Website:** https://portfolio-campusmate4.vercel.app
+- **Streamlit Community Cloud Entrypoint:** `streamlit_app.py`
 - **GitHub Repository:** https://github.com/harshadkakde/portfolio
 
 ## Features
@@ -21,11 +21,8 @@ An interactive, GTA San Andreas-inspired developer portfolio built for **Harshad
 
 ## Tech Stack
 
-- **Frontend:** React 19, TypeScript, Vite
-- **Styling:** Tailwind CSS v4
-- **Animations:** GSAP, Framer Motion
-- **Icons:** Lucide React
-- **Deployment:** Vercel
+- **Streamlit App (Primary Deployment):** Python, Streamlit (`streamlit_app.py`, `.streamlit/config.toml`), Google Sans
+- **Frontend Web App:** React 19, TypeScript, Vite, Tailwind CSS v4, GSAP, Framer Motion, Lucide React
 
 ## Folder Structure
 
@@ -85,14 +82,19 @@ npm run build
 npm run preview
 ```
 
-## Deployment (Vercel)
+## Running with Streamlit
 
-- **Framework Preset:** Vite
-- **Build Command:** `npm run build`
-- **Output Directory:** `dist`
-- **Install Command:** `npm install`
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
 
-Push to `main` to trigger automatic Vercel production deployments.
+### Deploy on Streamlit Community Cloud
+
+1. Go to https://share.streamlit.io/ and sign in with GitHub (`harshadkakde`).
+2. Click **Create app** → **Deploy a public app from GitHub**.
+3. Select repository **`harshadkakde/portfolio`**, branch **`main`**, and main file path **`streamlit_app.py`**.
+4. Click **Deploy**.
 
 ## Author
 
