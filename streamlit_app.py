@@ -8,7 +8,7 @@ st.set_page_config(
     page_title="Harshad Kakde | Developer Portfolio",
     page_icon=":material/sports_esports:",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 PROFILE = {
@@ -191,41 +191,38 @@ if "active_section" not in st.session_state:
 if "audio_enabled" not in st.session_state:
     st.session_state.audio_enabled = True
 
-# Sidebar: GTA San Andreas Main Menu
-with st.sidebar:
+render_background_audio(st.session_state.audio_enabled)
+
+# Top HUD Header & Inline Navigation (no sidebar menu)
+hud_left, hud_mid, hud_right = st.columns([2.2, 1.3, 1.1], vertical_alignment="center")
+with hud_left:
     st.badge(PROFILE["territory"], color="green", icon=":material/location_on:")
-    st.title(PROFILE["name"])
-    st.caption(PROFILE["role"])
-    st.divider()
-
-    selected = st.radio(
-        "MAIN MENU",
-        MENU_OPTIONS,
-        index=MENU_OPTIONS.index(st.session_state.active_section),
-        key="menu_nav",
-    )
-    if selected != st.session_state.active_section:
-        st.session_state.active_section = selected
-        st.rerun()
-
-    st.divider()
+    st.markdown(f"### {PROFILE['name']} · `{PROFILE['role']}`")
+with hud_mid:
     st.session_state.audio_enabled = st.toggle(
-        "Background Audio (0:15 – 0:45 Loop)",
+        "Audio (0:15–0:45 Loop)",
         value=st.session_state.audio_enabled,
         key="audio_toggle",
     )
-    st.caption("Respect Level: ★★★★☆ • B.Tech AIML (1st Year)")
-
-render_background_audio(st.session_state.audio_enabled)
-
-# Top HUD Header
-hud_left, hud_right = st.columns([3, 1], vertical_alignment="center")
-with hud_left:
-    st.caption(f"SAN ANDREAS // DEV EDITION — {st.session_state.active_section}")
 with hud_right:
     st.markdown(
         f"**[GitHub]({PROFILE['github_url']})** · **[LinkedIn]({PROFILE['linkedin_url']})**"
     )
+
+nav_choice = st.segmented_control(
+    "Navigation",
+    MENU_OPTIONS,
+    default=st.session_state.active_section,
+    selection_mode="single",
+    label_visibility="collapsed",
+    width="stretch",
+    key="top_nav",
+)
+if nav_choice and nav_choice != st.session_state.active_section:
+    st.session_state.active_section = nav_choice
+    st.rerun()
+
+st.divider()
 
 section = st.session_state.active_section
 
