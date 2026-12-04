@@ -5,7 +5,7 @@ An interactive, GTA San Andreas-inspired developer portfolio built for **Harshad
 ## Live Demo
 
 - **Live Website:** _Pending Vercel deployment_
-- **GitHub Repository:** https://github.com/harshadkakde/harshad-kakde-portfolio
+- **GitHub Repository:** https://github.com/harshadkakde/portfolio
 
 ## Features
 
@@ -67,8 +67,8 @@ An interactive, GTA San Andreas-inspired developer portfolio built for **Harshad
 ## Installation
 
 ```bash
-git clone https://github.com/harshadkakde/harshad-kakde-portfolio.git
-cd harshad-kakde-portfolio
+git clone https://github.com/harshadkakde/portfolio.git
+cd portfolio
 npm install
 ```
 
