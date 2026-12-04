@@ -1,18 +1,18 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const LOOP_START_SEC = 15;
 const LOOP_END_SEC = 45;
 
 /**
  * Plays background audio from 0:15 to 0:45 in a continuous loop
- * while the user is on the website, respecting the HUD sound toggle
- * and browser autoplay policies.
+ * while the user is on the website. Attempts immediate autoplay on load
+ * and falls back to unlocking on the very first tap/click/keypress anywhere.
  */
 export function useBackgroundAudio(soundEnabled: boolean) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const startedRef = useRef(false);
   const soundEnabledRef = useRef(soundEnabled);
   soundEnabledRef.current = soundEnabled;
+  const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
     const audio = new Audio('/sounds/bg-theme.aac');
@@ -22,13 +22,23 @@ export function useBackgroundAudio(soundEnabled: boolean) {
 
     const ensureLoopWindow = () => {
       if (audio.currentTime < LOOP_START_SEC || audio.currentTime >= LOOP_END_SEC) {
-        audio.currentTime = LOOP_START_SEC;
+        try {
+          audio.currentTime = LOOP_START_SEC;
+        } catch {
+          // Ignore seek errors before metadata is loaded
+        }
       }
     };
 
     const handleLoadedMetadata = () => {
       if (audio.duration > LOOP_START_SEC) {
-        audio.currentTime = LOOP_START_SEC;
+        ensureLoopWindow();
+      }
+      if (soundEnabledRef.current && audio.paused) {
+        audio
+          .play()
+          .then(() => setIsPlaying(true))
+          .catch(() => {});
       }
     };
 
@@ -48,28 +58,23 @@ export function useBackgroundAudio(soundEnabled: boolean) {
       }
     };
 
-    const tryStartPlayback = () => {
-      if (!soundEnabledRef.current || startedRef.current) return;
-      ensureLoopWindow();
-      audio
-        .play()
-        .then(() => {
-          startedRef.current = true;
-        })
-        .catch(() => {
-          // Autoplay blocked until user gesture; listener below will start it
-        });
+    const handlePlay = () => setIsPlaying(true);
+    const handlePause = () => setIsPlaying(false);
+
+    const removeUnlockListeners = () => {
+      window.removeEventListener('click', handleUnlock);
+      window.removeEventListener('touchend', handleUnlock);
+      window.removeEventListener('keydown', handleUnlock);
     };
 
-    const handleFirstInteraction = () => {
+    const handleUnlock = () => {
       if (!soundEnabledRef.current) return;
       ensureLoopWindow();
       audio
         .play()
         .then(() => {
-          startedRef.current = true;
-          window.removeEventListener('pointerdown', handleFirstInteraction);
-          window.removeEventListener('keydown', handleFirstInteraction);
+          setIsPlaying(true);
+          removeUnlockListeners();
         })
         .catch(() => {});
     };
@@ -81,22 +86,35 @@ export function useBackgroundAudio(soundEnabled: boolean) {
     audio.addEventListener('loadedmetadata', handleLoadedMetadata);
     audio.addEventListener('timeupdate', handleTimeUpdate);
     audio.addEventListener('ended', handleEnded);
-    window.addEventListener('pointerdown', handleFirstInteraction, { passive: true });
-    window.addEventListener('keydown', handleFirstInteraction, { passive: true });
+    audio.addEventListener('play', handlePlay);
+    audio.addEventListener('pause', handlePause);
+
+    window.addEventListener('click', handleUnlock, { passive: true });
+    window.addEventListener('touchend', handleUnlock, { passive: true });
+    window.addEventListener('keydown', handleUnlock, { passive: true });
     window.addEventListener('beforeunload', handleBeforeUnload);
 
-    tryStartPlayback();
+    if (soundEnabledRef.current) {
+      ensureLoopWindow();
+      audio
+        .play()
+        .then(() => {
+          setIsPlaying(true);
+          removeUnlockListeners();
+        })
+        .catch(() => {});
+    }
 
     return () => {
       audio.pause();
       audio.removeEventListener('loadedmetadata', handleLoadedMetadata);
       audio.removeEventListener('timeupdate', handleTimeUpdate);
       audio.removeEventListener('ended', handleEnded);
-      window.removeEventListener('pointerdown', handleFirstInteraction);
-      window.removeEventListener('keydown', handleFirstInteraction);
+      audio.removeEventListener('play', handlePlay);
+      audio.removeEventListener('pause', handlePause);
+      removeUnlockListeners();
       window.removeEventListener('beforeunload', handleBeforeUnload);
       audioRef.current = null;
-      startedRef.current = false;
     };
   }, []);
 
@@ -106,16 +124,21 @@ export function useBackgroundAudio(soundEnabled: boolean) {
 
     if (soundEnabled) {
       if (audio.currentTime < LOOP_START_SEC || audio.currentTime >= LOOP_END_SEC) {
-        audio.currentTime = LOOP_START_SEC;
+        try {
+          audio.currentTime = LOOP_START_SEC;
+        } catch {
+          // Ignore seek errors before metadata is loaded
+        }
       }
       audio
         .play()
-        .then(() => {
-          startedRef.current = true;
-        })
+        .then(() => setIsPlaying(true))
         .catch(() => {});
     } else {
       audio.pause();
+      setIsPlaying(false);
     }
   }, [soundEnabled]);
+
+  return { isPlaying };
 }

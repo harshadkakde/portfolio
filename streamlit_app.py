@@ -169,10 +169,12 @@ def render_background_audio(enabled: bool) -> None:
             tryPlay();
             const unlock = () => {{
               tryPlay();
-              window.removeEventListener("pointerdown", unlock);
+              window.removeEventListener("click", unlock);
+              window.removeEventListener("touchend", unlock);
               window.removeEventListener("keydown", unlock);
             }};
-            window.addEventListener("pointerdown", unlock, {{ passive: true }});
+            window.addEventListener("click", unlock, {{ passive: true }});
+            window.addEventListener("touchend", unlock, {{ passive: true }});
             window.addEventListener("keydown", unlock, {{ passive: true }});
           }} else {{
             audio.pause();

@@ -87,16 +87,16 @@ export function TopHud({
         </nav>
 
         {/* Right: GTA HUD Stats, Clock, Sound & Mobile Toggle */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           {/* Wanted / Skill Stars */}
           <div
-            className="hidden items-center gap-0.5 border border-[#2a3827] bg-[#0e140e] px-2 py-1 sm:flex"
+            className="flex items-center gap-0.5 border border-[#2a3827] bg-[#0e140e] px-1.5 py-1 sm:px-2"
             title="B.Tech AIML Level"
           >
             {[0, 1, 2, 3, 4].map((starIdx) => (
               <Star
                 key={starIdx}
-                className={`h-3.5 w-3.5 ${
+                className={`h-3 w-3 sm:h-3.5 sm:w-3.5 ${
                   starIdx < 4
                     ? 'fill-[#f3c64f] text-[#f3c64f]'
                     : 'text-[#394935]'

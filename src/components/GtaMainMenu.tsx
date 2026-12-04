@@ -16,8 +16,55 @@ export function GtaMainMenu({
   return (
     <section
       aria-label="GTA San Andreas Main Menu"
-      className="relative z-10 mx-auto flex min-h-[calc(100vh-68px)] max-w-7xl flex-col justify-center px-4 py-8 sm:px-6 lg:py-12"
+      className="relative z-10 mx-auto flex min-h-[calc(100vh-68px)] max-w-7xl flex-col justify-center px-4 py-5 sm:px-6 lg:py-12"
     >
+      {/* MOBILE-ONLY GTA PLAYER DOSSIER BANNER (Above the fold on smartphones) */}
+      <motion.div
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35 }}
+        className="gta-hud-panel mb-5 flex items-center gap-3.5 border-l-4 border-l-[#f3c64f] p-3.5 lg:hidden"
+      >
+        <div className="shrink-0 overflow-hidden border-2 border-[#f3c64f] bg-[#161e16] shadow-[0_0_16px_rgba(87,156,67,0.3)]">
+          <img
+            src={PROFILE.passportPhoto}
+            alt="Harshad Kakde passport-style profile photograph"
+            className="h-20 w-16 object-cover object-top"
+          />
+        </div>
+        <div className="min-w-0 flex-1">
+          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#74c958]">
+            {PROFILE.territory}
+          </span>
+          <h1 className="gta-title truncate text-2xl leading-tight text-white">
+            {PROFILE.name}
+          </h1>
+          <p className="gta-menu-text text-xs text-[#f3c64f]">
+            {PROFILE.role}
+          </p>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            <a
+              href={PROFILE.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 border border-[#579c43] bg-[#579c43]/20 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#74c958]"
+            >
+              <Github className="h-3 w-3" />
+              GITHUB
+            </a>
+            <a
+              href={PROFILE.linkedinUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 border border-[#f3c64f]/70 bg-[#f3c64f]/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#f3c64f]"
+            >
+              <Linkedin className="h-3 w-3" />
+              LINKEDIN
+            </a>
+          </div>
+        </div>
+      </motion.div>
+
       <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
         {/* LEFT SIDE: Iconic GTA San Andreas Menu */}
         <div className="lg:col-span-6">
@@ -25,7 +72,7 @@ export function GtaMainMenu({
             initial={{ opacity: 0, x: -24 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.45 }}
-            className="mb-6"
+            className="mb-6 hidden lg:block"
           >
             <div className="mb-2 inline-flex items-center gap-2 border border-[#579c43]/60 bg-[#579c43]/15 px-3 py-1 font-mono text-xs uppercase tracking-[0.2em] text-[#74c958]">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[#74c958]" />
@@ -77,7 +124,7 @@ export function GtaMainMenu({
                     </div>
                   </div>
                   <span
-                    className={`hidden font-mono text-xs sm:inline ${
+                    className={`font-mono text-[10px] sm:text-xs ${
                       isSelected ? 'text-[#f3c64f]' : 'text-[#5b6d56]'
                     }`}
                   >
@@ -88,8 +135,8 @@ export function GtaMainMenu({
             })}
           </nav>
 
-          {/* Keyboard Hint Bar */}
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#263423] pt-4 font-mono text-xs text-[#9cb096]">
+          {/* Keyboard Hint Bar (Desktop) */}
+          <div className="mt-6 hidden flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#263423] pt-4 font-mono text-xs text-[#9cb096] lg:flex">
             <span>
               <kbd className="border border-[#3d5238] bg-[#111711] px-1.5 py-0.5 text-[#f3c64f]">
                 ↑
@@ -114,12 +161,12 @@ export function GtaMainMenu({
           </div>
         </div>
 
-        {/* RIGHT SIDE: Passport Profile Photograph & Player Info Card */}
+        {/* RIGHT SIDE: Passport Profile Photograph & Player Info Card (Desktop) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="lg:col-span-6"
+          className="hidden lg:col-span-6 lg:block"
         >
           <div className="gta-hud-panel relative overflow-hidden p-5 sm:p-7">
             {/* Corner Accents */}

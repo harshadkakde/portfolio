@@ -21,7 +21,7 @@ export function App() {
   const [activeView, setActiveView] = useState<SectionId | 'menu'>('menu');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const { soundEnabled, toggleSound, playSound } = useSoundFX();
-  useBackgroundAudio(soundEnabled);
+  const { isPlaying: bgAudioPlaying } = useBackgroundAudio(soundEnabled);
 
   const handleNavigate = useCallback(
     (target: SectionId | 'menu') => {
@@ -78,6 +78,12 @@ export function App() {
         onToggleSound={toggleSound}
         onNavigate={handleNavigate}
       />
+
+      {loadingDone && soundEnabled && !bgAudioPlaying && (
+        <div className="pointer-events-none fixed right-4 bottom-4 z-30 border border-[#f3c64f]/60 bg-[#0b100b]/90 px-3 py-1.5 font-mono text-[11px] text-[#f3c64f] shadow-lg backdrop-blur-sm">
+          TAP ANYWHERE FOR GTA THEME AUDIO
+        </div>
+      )}
 
       <main className="relative z-10">
         <AnimatePresence mode="wait">
