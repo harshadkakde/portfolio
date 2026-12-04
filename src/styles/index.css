@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", Impact, "Arial Black", sans-serif;
+  --font-condensed: "Oswald", "Bebas Neue", sans-serif;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-grove: #579c43;
+  --color-grove-bright: #74c958;
+  --color-grove-dark: #2f5923;
+  --color-olive: #6c7a3e;
+  --color-sunset: #f3c64f;
+  --color-amber-heat: #e47d2a;
+  --color-asphalt: #080b08;
+  --color-asphalt-card: #101510;
+  --color-hud-border: #2a3827;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #080b08;
+    color: #e8ede5;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 80% 18%, rgba(228, 125, 42, 0.14), transparent 45%),
+      radial-gradient(circle at 20% 80%, rgba(87, 156, 67, 0.12), transparent 50%),
+      linear-gradient(180deg, #070a07 0%, #0b100b 55%, #070907 100%);
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0b0f0b;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2f5923;
+    border: 1px solid #579c43;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #579c43;
+  }
+}
+
+/* GTA San Andreas Iconic Outlined Display Typography */
+.gta-title {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-shadow:
+    -2px -2px 0 #000,
+     2px -2px 0 #000,
+    -2px  2px 0 #000,
+     2px  2px 0 #000,
+     0px  4px 10px rgba(0, 0, 0, 0.85);
+}
+
+.gta-menu-text {
+  font-family: var(--font-condensed);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #000, 0 0 12px rgba(0, 0, 0, 0.7);
+}
+
+.gta-hud-panel {
+  background: linear-gradient(160deg, rgba(16, 21, 16, 0.94) 0%, rgba(9, 12, 9, 0.96) 100%);
+  border: 2px solid #2c3c29;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.9),
+    0 18px 40px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(116, 201, 88, 0.14);
+}
+
+.gta-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+}
+
+.gta-stat-bar-track {
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid rgba(116, 201, 88, 0.35);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
