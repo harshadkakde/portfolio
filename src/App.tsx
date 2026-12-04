@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { MENU_ITEMS, PROFILE, SectionId } from './data/portfolioData';
 import { useKeyboardNav } from './hooks/useKeyboardNav';
 import { useSoundFX } from './hooks/useSoundFX';
+import { useBackgroundAudio } from './hooks/useBackgroundAudio';
 import { LoadingScreen } from './components/LoadingScreen';
 import { SkylineBackground } from './components/SkylineBackground';
 import { TopHud } from './components/TopHud';
@@ -20,6 +21,7 @@ export function App() {
   const [activeView, setActiveView] = useState<SectionId | 'menu'>('menu');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const { soundEnabled, toggleSound, playSound } = useSoundFX();
+  useBackgroundAudio(soundEnabled);
 
   const handleNavigate = useCallback(
     (target: SectionId | 'menu') => {
