@@ -188,6 +188,13 @@ export function UniverseCanvas({
       mouseY = -(e.clientY / window.innerHeight - 0.5) * 2;
     };
 
+    const handleTouchMove = (e: TouchEvent) => {
+      const touch = e.touches[0];
+      if (!touch) return;
+      mouseX = (touch.clientX / window.innerWidth - 0.5) * 1.6;
+      mouseY = -(touch.clientY / window.innerHeight - 0.5) * 1.6;
+    };
+
     const handleScroll = () => {
       const maxScroll = Math.max(
         1,
@@ -205,6 +212,7 @@ export function UniverseCanvas({
 
     handleResize();
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: true });
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleResize);
 
@@ -260,6 +268,7 @@ export function UniverseCanvas({
     return () => {
       cancelAnimationFrame(animId);
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('touchmove', handleTouchMove);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleResize);
       particleGeo.dispose();

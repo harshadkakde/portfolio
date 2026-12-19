@@ -38,8 +38,11 @@ export function CinematicNav({ activeSection, onJump }: CinematicNavProps) {
           </span>
         </button>
 
-        {/* Floating Chapter Dock (Desktop) */}
-        <nav aria-label="Portfolio chapters" className="hidden items-center gap-1 lg:flex">
+        {/* Floating Chapter Dock (Tablet & Desktop) */}
+        <nav
+          aria-label="Portfolio chapters"
+          className="hidden max-w-[78vw] items-center gap-1 overflow-x-auto [scrollbar-width:none] md:flex"
+        >
           {CHAPTERS.map((chapter) => {
             const isActive = activeSection === chapter.id;
             return (
@@ -47,7 +50,7 @@ export function CinematicNav({ activeSection, onJump }: CinematicNavProps) {
                 key={chapter.id}
                 type="button"
                 onClick={() => onJump(chapter.id)}
-                className={`rounded-full px-3 py-1.5 font-mono text-xs transition ${
+                className={`shrink-0 rounded-full px-2.5 py-1.5 font-mono text-[11px] transition xl:px-3 xl:text-xs ${
                   isActive
                     ? 'bg-gradient-to-r from-[#4D8DFF] to-[#2563EB] font-semibold text-[#F2F6FC] shadow-[0_0_18px_rgba(77,141,255,0.4)]'
                     : 'text-[#9EACC3] hover:bg-[#101E35] hover:text-[#F2F6FC]'
@@ -59,8 +62,8 @@ export function CinematicNav({ activeSection, onJump }: CinematicNavProps) {
           })}
         </nav>
 
-        {/* Right Controls: Mobile Menu */}
-        <div className="flex items-center gap-2 lg:hidden">
+        {/* Right Controls: Mobile Menu (Android / Phones) */}
+        <div className="flex items-center gap-2 md:hidden">
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -75,7 +78,7 @@ export function CinematicNav({ activeSection, onJump }: CinematicNavProps) {
 
       {/* Mobile Chapter Drawer */}
       {mobileOpen && (
-        <div className="cinema-glass mx-auto mt-2 max-w-7xl rounded-2xl p-3 lg:hidden">
+        <div className="cinema-glass mx-auto mt-2 max-w-7xl rounded-2xl p-3 md:hidden">
           <div className="grid grid-cols-2 gap-2">
             {CHAPTERS.map((chapter) => {
               const isActive = activeSection === chapter.id;
@@ -87,7 +90,7 @@ export function CinematicNav({ activeSection, onJump }: CinematicNavProps) {
                     onJump(chapter.id);
                     setMobileOpen(false);
                   }}
-                  className={`rounded-xl px-3 py-2 text-left font-mono text-xs transition ${
+                  className={`rounded-xl px-3 py-2.5 text-left font-mono text-xs transition ${
                     isActive
                       ? 'bg-gradient-to-r from-[#4D8DFF] to-[#2563EB] font-semibold text-[#F2F6FC]'
                       : 'bg-[#0B1426] text-[#9EACC3] hover:bg-[#101E35] hover:text-[#F2F6FC]'

@@ -157,7 +157,7 @@ export function SkillsUniverseSection() {
           <motion.div
             animate={{ rotateX: tiltX, rotateY: tiltY }}
             transition={{ type: 'spring', stiffness: 120, damping: 18 }}
-            className="cinema-glass relative h-[380px] overflow-hidden rounded-3xl p-4 sm:h-[430px]"
+            className="cinema-glass relative h-[330px] overflow-hidden rounded-3xl p-4 sm:h-[420px]"
           >
             {/* Glowing Neural Connections */}
             <svg
@@ -215,7 +215,7 @@ export function SkillsUniverseSection() {
                     top: `${node.y}%`,
                     transform: 'translate(-50%, -50%)',
                   }}
-                  className={`absolute rounded-full border px-3 py-1.5 font-mono text-[11px] font-semibold whitespace-nowrap transition-all duration-300 sm:px-4 sm:py-2 sm:text-xs ${
+                  className={`absolute rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold whitespace-nowrap transition-all duration-300 sm:px-4 sm:py-2 sm:text-xs ${
                     !matchesFilter
                       ? 'border-[#1D2C46] bg-[#0B1426]/60 text-[#9EACC3]/40 opacity-45'
                       : isActive

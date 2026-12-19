@@ -25,13 +25,20 @@ export function SpatialPanel3D({
     if (prefersReducedMotion || !outerRef.current || !panelRef.current) return;
 
     const isMobile = window.innerWidth < 768;
+    const isTablet = window.innerWidth >= 768 && window.innerWidth < 1024;
     const initialRotateY = isMobile
       ? 0
-      : tiltDirection === 'left'
-        ? -6
-        : tiltDirection === 'right'
-          ? 6
-          : 0;
+      : isTablet
+        ? tiltDirection === 'left'
+          ? -3.5
+          : tiltDirection === 'right'
+            ? 3.5
+            : 0
+        : tiltDirection === 'left'
+          ? -6
+          : tiltDirection === 'right'
+            ? 6
+            : 0;
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
@@ -46,11 +53,11 @@ export function SpatialPanel3D({
       tl.fromTo(
         panelRef.current,
         {
-          rotateX: isMobile ? 3 : 9,
+          rotateX: isMobile ? 5 : 9,
           rotateY: initialRotateY,
-          scale: isMobile ? 0.96 : 0.91,
-          opacity: 0.4,
-          y: isMobile ? 22 : 48,
+          scale: isMobile ? 0.94 : 0.91,
+          opacity: 0.45,
+          y: isMobile ? 28 : 48,
         },
         {
           rotateX: 0,

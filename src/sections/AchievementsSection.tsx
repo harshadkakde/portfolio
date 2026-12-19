@@ -407,13 +407,28 @@ export function AchievementsSection() {
                     data={`${activeCert.pdfUrl}#view=FitH`}
                     type="application/pdf"
                     aria-label={`${activeCert.issuer} ${activeCert.title}`}
-                    className="h-full w-full rounded-lg border border-white/15 bg-white shadow-2xl"
+                    className="h-full w-full rounded-lg border border-[#1D2C46] bg-white shadow-2xl"
                   >
-                    <iframe
-                      src={`${activeCert.pdfUrl}#view=FitH`}
-                      title={`${activeCert.issuer} ${activeCert.title}`}
-                      className="h-full w-full rounded-lg border border-white/15 bg-white"
-                    />
+                    <div className="flex h-full flex-col items-center justify-center gap-4 rounded-lg border border-[#1D2C46] bg-[#0B1426] p-6 text-center">
+                      <Award className="h-10 w-10 text-[#4D8DFF]" />
+                      <div>
+                        <p className="font-display text-base font-bold text-[#F2F6FC]">
+                          {activeCert.issuer} — {activeCert.title}
+                        </p>
+                        <p className="mt-1 text-xs text-[#9EACC3]">
+                          Inline PDF preview is limited on some mobile browsers. Tap below to open or download the original certificate.
+                        </p>
+                      </div>
+                      <a
+                        href={activeCert.pdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#4D8DFF] to-[#2563EB] px-4 py-2.5 font-mono text-xs font-semibold text-[#F2F6FC]"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" />
+                        Open Full Certificate
+                      </a>
+                    </div>
                   </object>
                 </div>
               </div>

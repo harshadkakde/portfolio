@@ -78,7 +78,7 @@ export function HeroSection({ onEnterUniverse }: HeroSectionProps) {
                 y: { duration: 6, repeat: Infinity, ease: 'easeInOut' },
                 rotateY: { duration: 8, repeat: Infinity, ease: 'easeInOut' },
               }}
-              className="cinema-title-glow font-display text-5xl leading-[0.96] font-bold tracking-tight text-[#F2F6FC] uppercase sm:text-7xl xl:text-8xl"
+              className="cinema-title-glow font-display text-4xl leading-[0.98] font-bold tracking-tight text-[#F2F6FC] uppercase sm:text-6xl xl:text-8xl"
             >
               <span className="bg-gradient-to-r from-[#F2F6FC] via-[#8CCBFF] to-[#4D8DFF] bg-clip-text text-transparent">
                 {PROFILE.upperName}
@@ -119,7 +119,7 @@ export function HeroSection({ onEnterUniverse }: HeroSectionProps) {
             <button
               type="button"
               onClick={() => onEnterUniverse('projects')}
-              className="group inline-flex items-center gap-2.5 rounded-full border border-[#8CCBFF]/40 bg-gradient-to-r from-[#4D8DFF] to-[#2563EB] px-7 py-3.5 font-mono text-xs font-semibold tracking-wider text-[#F2F6FC] uppercase shadow-[0_0_28px_rgba(77,141,255,0.4)] transition duration-300 hover:scale-[1.03] hover:shadow-[0_0_40px_rgba(140,203,255,0.55)]"
+              className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-[#8CCBFF]/40 bg-gradient-to-r from-[#4D8DFF] to-[#2563EB] px-7 py-3.5 font-mono text-xs font-semibold tracking-wider text-[#F2F6FC] uppercase shadow-[0_0_28px_rgba(77,141,255,0.4)] transition duration-300 hover:scale-[1.03] hover:shadow-[0_0_40px_rgba(140,203,255,0.55)] sm:w-auto"
             >
               <span>EXPLORE MY PROJECTS</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -128,7 +128,7 @@ export function HeroSection({ onEnterUniverse }: HeroSectionProps) {
             <button
               type="button"
               onClick={() => onEnterUniverse('contact')}
-              className="inline-flex items-center gap-2.5 rounded-full border border-[#1D2C46] bg-[#0B1426]/90 px-7 py-3.5 font-mono text-xs font-semibold tracking-wider text-[#F2F6FC] uppercase backdrop-blur-md transition duration-300 hover:border-[#4D8DFF] hover:bg-[#101E35]"
+              className="inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-[#1D2C46] bg-[#0B1426]/90 px-7 py-3.5 font-mono text-xs font-semibold tracking-wider text-[#F2F6FC] uppercase backdrop-blur-md transition duration-300 hover:border-[#4D8DFF] hover:bg-[#101E35] sm:w-auto"
             >
               <Mail className="h-4 w-4 text-[#8CCBFF]" />
               <span>CONNECT WITH ME</span>
@@ -168,7 +168,7 @@ export function HeroSection({ onEnterUniverse }: HeroSectionProps) {
                     alt="Harshad Kakde formal suit portrait"
                     loading="eager"
                     decoding="async"
-                    className="h-[380px] w-full object-cover object-top sm:h-[440px]"
+                    className="h-[320px] w-full object-cover object-top sm:h-[400px] lg:h-[440px]"
                   />
                   <div
                     aria-hidden="true"
