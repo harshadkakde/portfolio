@@ -60,7 +60,7 @@ export const PROFILE = {
   githubUrl: 'https://github.com/harshadkakde',
   githubHandle: 'harshadkakde',
   linkedinUrl: 'https://www.linkedin.com/in/harshad-kakde-446b0b380',
-  photo: '/images/harshad-passport.jpg',
+  photo: '/assets/harshad-suit.jpg',
   story:
     'B.Tech first-year Artificial Intelligence & Machine Learning student at Bansal Institute Of Science & Technology (RGPV University, Bhopal), seeking hands-on opportunities to strengthen my technical foundation and build meaningful AI and software systems.',
   strengths: [
