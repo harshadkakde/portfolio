@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { UniverseSection } from './data/portfolioData';
 import { useBackgroundAudio } from './hooks/useBackgroundAudio';
 import { UniverseCanvas } from './components/UniverseCanvas';
+import { CursorSpotlight } from './components/CursorSpotlight';
 import { NetflixIntro } from './components/NetflixIntro';
 import { CinematicNav } from './components/CinematicNav';
 import { SpatialPanel3D } from './components/SpatialPanel3D';
@@ -73,6 +74,7 @@ export function App() {
 
       {/* Real-time Three.js 3D Particle & Neural Core Universe */}
       <UniverseCanvas />
+      <CursorSpotlight />
 
       {/* Evolving Scene Atmosphere Lighting */}
       <div

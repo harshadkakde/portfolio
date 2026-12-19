@@ -1,11 +1,32 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { MapPin, GraduationCap, Github, Linkedin } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { Tilt3DCard } from '../components/Tilt3DCard';
 
+const STORY_LENSES = [
+  {
+    id: 'engineering',
+    label: 'Engineering',
+    text: PROFILE.story,
+  },
+  {
+    id: 'ai',
+    label: 'AI Focus',
+    text: 'Focused on Artificial Intelligence, Machine Learning, and Python-driven root-cause intelligence — building systems that surface patterns rather than surface-level fixes.',
+  },
+  {
+    id: 'mindset',
+    label: 'Mindset',
+    text: 'Driven by curiosity, structured problem-solving, teamwork, and continuous learning — from Harvard CS50P to real-world AI and 3D web experiences.',
+  },
+] as const;
+
 export function AboutSection() {
+  const [activeLens, setActiveLens] = useState<(typeof STORY_LENSES)[number]['id']>('engineering');
   const [activeStrength, setActiveStrength] = useState<string>(PROFILE.strengths[0]);
+
+  const currentLens = STORY_LENSES.find((l) => l.id === activeLens) ?? STORY_LENSES[0];
 
   return (
     <section
@@ -22,17 +43,17 @@ export function AboutSection() {
           transition={{ duration: 0.6 }}
           className="lg:col-span-5"
         >
-          <Tilt3DCard intensity={9}>
-            <div className="cinema-glass relative overflow-hidden rounded-2xl p-5">
-              <div className="relative overflow-hidden rounded-xl border border-[#8b5cf6]/35">
+          <Tilt3DCard intensity={10}>
+            <div className="cinema-glass relative overflow-hidden rounded-3xl border border-[#8b5cf6]/35 p-4">
+              <div className="relative overflow-hidden rounded-2xl">
                 <img
                   src={PROFILE.photo}
                   alt="Harshad Kakde portrait"
-                  className="h-80 w-full object-cover object-top sm:h-96"
+                  className="h-80 w-full object-cover object-top sm:h-[410px]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#05030a] via-transparent to-transparent" />
                 <div className="absolute right-4 bottom-4 left-4">
-                  <span className="inline-block rounded-full bg-[#e11d48] px-3 py-0.5 font-mono text-[10px] font-semibold tracking-widest text-white uppercase">
+                  <span className="inline-block rounded-full bg-gradient-to-r from-[#e11d48] to-[#8b5cf6] px-3 py-0.5 font-mono text-[10px] font-semibold tracking-widest text-white uppercase">
                     B.TECH AIML • 1ST YEAR
                   </span>
                   <h3 className="font-display mt-2 text-2xl font-bold text-white">
@@ -41,7 +62,7 @@ export function AboutSection() {
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-[#c4b5fd]">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-xs text-[#c4b5fd]">
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="h-3.5 w-3.5 text-[#f43f5e]" />
                   {PROFILE.location}
@@ -55,14 +76,8 @@ export function AboutSection() {
           </Tilt3DCard>
         </motion.div>
 
-        {/* Story & Interactive Indicators */}
-        <motion.div
-          initial={{ opacity: 0, x: 24 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
-          className="space-y-6 lg:col-span-7"
-        >
+        {/* Editorial Storytelling & Interactive Lenses */}
+        <div className="space-y-6 lg:col-span-7">
           <div>
             <span className="font-mono text-xs tracking-[0.25em] text-[#a855f7] uppercase">
               03 // THE ORIGIN STORY
@@ -75,11 +90,41 @@ export function AboutSection() {
             </h2>
           </div>
 
-          <p className="text-base leading-relaxed text-[#ded6f3]/90 sm:text-lg">
-            {PROFILE.story}
-          </p>
+          {/* Interactive Story Lens Switcher */}
+          <div className="flex flex-wrap gap-2">
+            {STORY_LENSES.map((lens) => {
+              const selected = lens.id === activeLens;
+              return (
+                <button
+                  key={lens.id}
+                  type="button"
+                  onClick={() => setActiveLens(lens.id)}
+                  className={`rounded-full border px-4 py-1.5 font-mono text-xs transition ${
+                    selected
+                      ? 'border-[#f43f5e] bg-[#e11d48]/20 text-white shadow-[0_0_16px_rgba(225,29,72,0.3)]'
+                      : 'border-white/15 bg-white/5 text-[#c4b5fd] hover:border-[#8b5cf6]'
+                  }`}
+                >
+                  {lens.label}
+                </button>
+              );
+            })}
+          </div>
 
-          {/* Interactive Skill / Strength Indicators */}
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={currentLens.id}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.25 }}
+              className="min-h-[84px] text-base leading-relaxed text-[#ded6f3]/90 sm:text-lg"
+            >
+              {currentLens.text}
+            </motion.p>
+          </AnimatePresence>
+
+          {/* Interactive Core Traits */}
           <div className="cinema-glass rounded-2xl p-5">
             <div className="mb-3 flex items-center justify-between font-mono text-xs text-[#a78bfa]">
               <span>CORE TRAITS // INTERACTIVE</span>
@@ -95,7 +140,7 @@ export function AboutSection() {
                     onClick={() => setActiveStrength(trait)}
                     className={`rounded-full border px-3.5 py-1.5 font-mono text-xs transition ${
                       isSelected
-                        ? 'border-[#f43f5e] bg-[#e11d48]/20 text-white shadow-[0_0_16px_rgba(225,29,72,0.35)]'
+                        ? 'border-[#8b5cf6] bg-[#8b5cf6]/25 text-white shadow-[0_0_16px_rgba(139,92,246,0.4)]'
                         : 'border-white/15 bg-white/5 text-[#c4b5fd] hover:border-[#8b5cf6]'
                     }`}
                   >
@@ -126,7 +171,7 @@ export function AboutSection() {
               LinkedIn Profile
             </a>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

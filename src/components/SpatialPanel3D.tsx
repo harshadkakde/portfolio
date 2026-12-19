@@ -11,8 +11,7 @@ interface SpatialPanel3DProps {
 
 /**
  * Wraps a portfolio section as a floating futuristic 3D panel in dark space.
- * Uses GSAP ScrollTrigger to rotate & zoom each panel into focus on scroll
- * while keeping text crisp and readable.
+ * Smoothly rotates into focus on entry and recedes slightly on exit.
  */
 export function SpatialPanel3D({
   children,
@@ -26,17 +25,17 @@ export function SpatialPanel3D({
     if (prefersReducedMotion || !outerRef.current || !panelRef.current) return;
 
     const initialRotateY =
-      tiltDirection === 'left' ? -5 : tiltDirection === 'right' ? 5 : 0;
+      tiltDirection === 'left' ? -6 : tiltDirection === 'right' ? 6 : 0;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
         panelRef.current,
         {
-          rotateX: 7,
+          rotateX: 8,
           rotateY: initialRotateY,
-          scale: 0.94,
-          opacity: 0.45,
-          y: 36,
+          scale: 0.92,
+          opacity: 0.35,
+          y: 44,
         },
         {
           rotateX: 0,
@@ -47,9 +46,9 @@ export function SpatialPanel3D({
           ease: 'power2.out',
           scrollTrigger: {
             trigger: outerRef.current,
-            start: 'top 88%',
+            start: 'top 90%',
             end: 'top 25%',
-            scrub: 0.7,
+            scrub: 0.65,
           },
         }
       );
@@ -59,7 +58,7 @@ export function SpatialPanel3D({
   }, [tiltDirection]);
 
   return (
-    <div ref={outerRef} style={{ perspective: 1400 }} className="relative">
+    <div ref={outerRef} style={{ perspective: 1500 }} className="relative">
       <div
         ref={panelRef}
         style={{ transformStyle: 'preserve-3d' }}
