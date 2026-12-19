@@ -55,7 +55,7 @@ export function ContactFinaleSection() {
         className="cinema-glass rounded-3xl px-6 py-14 sm:px-12 sm:py-16"
       >
         <span className="font-mono text-xs tracking-[0.3em] text-[#f59e0b] uppercase">
-          07 // FINAL SCENE
+          08 // FINAL SCENE
         </span>
 
         <motion.h2

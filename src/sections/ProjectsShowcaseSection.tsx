@@ -11,6 +11,12 @@ const PIPELINES: Record<string, string[]> = {
     'Cluster Detection',
     'Repeat Prevention',
   ],
+  'bist-campus-connect': [
+    'Campus Portal UI',
+    'Notices & Updates',
+    'Student Workflows',
+    'Vercel Edge Delivery',
+  ],
   'cinematic-portfolio': [
     'Three.js Universe',
     'GSAP 3D Choreography',
@@ -175,23 +181,65 @@ export function ProjectsShowcaseSection() {
         </p>
       </div>
 
-      {/* Interactive Episode Selector Strip */}
-      <div className="mb-6 flex flex-wrap gap-3">
+      {/* Netflix-Inspired 3D Poster Row */}
+      <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-3">
         {FEATURED_PROJECTS.map((proj, idx) => {
           const active = idx === selectedIdx;
+          const accentGradient =
+            proj.accent === 'crimson'
+              ? 'from-[#e11d48]/35 via-[#3b0764]/45 to-[#090412]'
+              : proj.accent === 'gold'
+                ? 'from-[#f59e0b]/30 via-[#451a03]/40 to-[#090412]'
+                : 'from-[#8b5cf6]/35 via-[#1e1b4b]/45 to-[#090412]';
+          const activeBorder =
+            proj.accent === 'crimson'
+              ? 'border-[#f43f5e] shadow-[0_0_32px_rgba(225,29,72,0.4)]'
+              : proj.accent === 'gold'
+                ? 'border-[#f59e0b] shadow-[0_0_32px_rgba(245,158,11,0.35)]'
+                : 'border-[#a855f7] shadow-[0_0_32px_rgba(139,92,246,0.4)]';
+
           return (
-            <button
-              key={proj.id}
-              type="button"
-              onClick={() => setSelectedIdx(idx)}
-              className={`rounded-full border px-4 py-2 font-mono text-xs transition ${
-                active
-                  ? 'border-[#f43f5e] bg-gradient-to-r from-[#e11d48] to-[#8b5cf6] font-semibold text-white shadow-[0_0_24px_rgba(225,29,72,0.45)]'
-                  : 'border-white/15 bg-white/5 text-[#c4b5fd] hover:border-[#8b5cf6] hover:text-white'
-              }`}
-            >
-              0{idx + 1} // {proj.title}
-            </button>
+            <Tilt3DCard key={proj.id} intensity={8}>
+              <button
+                type="button"
+                onClick={() => setSelectedIdx(idx)}
+                className={`cinema-glass group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border bg-gradient-to-br p-5 text-left transition-all duration-300 ${accentGradient} ${
+                  active
+                    ? `${activeBorder} scale-[1.02]`
+                    : 'border-white/10 opacity-80 hover:border-white/30 hover:opacity-100'
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] tracking-[0.2em] text-[#f59e0b] uppercase">
+                      EPISODE 0{idx + 1}
+                    </span>
+                    {proj.liveUrl && (
+                      <span className="rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 font-mono text-[9px] text-emerald-300 uppercase">
+                        LIVE
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="font-display mt-3 text-xl font-extrabold text-white transition-colors group-hover:text-[#e9d5ff]">
+                    {proj.title}
+                  </h3>
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[#d4cde8]/80">
+                    {proj.subtitle}
+                  </p>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center gap-1.5">
+                  {proj.technologies.slice(0, 3).map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-md border border-white/10 bg-black/30 px-2 py-0.5 font-mono text-[10px] text-[#c4b5fd]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </button>
+            </Tilt3DCard>
           );
         })}
       </div>

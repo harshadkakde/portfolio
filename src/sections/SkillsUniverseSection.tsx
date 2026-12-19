@@ -93,13 +93,16 @@ const BRAIN_NODES: BrainNode[] = [
   },
 ];
 
+const SKILL_FILTERS = ['ALL', 'CORE INTELLIGENCE', 'AI & ML', 'PROGRAMMING', 'DEVELOPMENT', 'WORKFLOW', 'PLATFORM'] as const;
+
 export function SkillsUniverseSection() {
   const [activeId, setActiveId] = useState<string>('ai');
+  const [activeFilter, setActiveFilter] = useState<(typeof SKILL_FILTERS)[number]>('ALL');
   const activeNode = BRAIN_NODES.find((n) => n.id === activeId) ?? BRAIN_NODES[0];
 
   // Subtle 3D camera shift based on hovered node position
-  const tiltX = ((activeNode.y - 50) / 50) * -4;
-  const tiltY = ((activeNode.x - 50) / 50) * 5;
+  const tiltX = ((activeNode.y - 50) / 50) * -5;
+  const tiltY = ((activeNode.x - 50) / 50) * 6;
 
   return (
     <section
@@ -119,6 +122,33 @@ export function SkillsUniverseSection() {
         <p className="max-w-md font-mono text-xs text-[#c4b5fd]/80">
           Hover or tap any node to illuminate neural connections and inspect capabilities.
         </p>
+      </div>
+
+      {/* Category Filter Strip */}
+      <div className="mb-6 flex flex-wrap gap-2">
+        {SKILL_FILTERS.map((filter) => {
+          const isSelected = activeFilter === filter;
+          return (
+            <button
+              key={filter}
+              type="button"
+              onClick={() => {
+                setActiveFilter(filter);
+                if (filter !== 'ALL') {
+                  const firstMatch = BRAIN_NODES.find((n) => n.category === filter);
+                  if (firstMatch) setActiveId(firstMatch.id);
+                }
+              }}
+              className={`rounded-full border px-3.5 py-1 font-mono text-[11px] transition ${
+                isSelected
+                  ? 'border-[#8b5cf6] bg-[#8b5cf6]/25 text-white shadow-[0_0_16px_rgba(139,92,246,0.35)]'
+                  : 'border-white/10 bg-white/[0.03] text-[#c4b5fd]/80 hover:border-white/30 hover:text-white'
+              }`}
+            >
+              {filter}
+            </button>
+          );
+        })}
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -166,6 +196,7 @@ export function SkillsUniverseSection() {
             {BRAIN_NODES.map((node, idx) => {
               const isActive = activeNode.id === node.id;
               const isConnected = activeNode.connections.includes(node.id);
+              const matchesFilter = activeFilter === 'ALL' || node.category === activeFilter;
               return (
                 <motion.button
                   key={node.id}
@@ -185,11 +216,13 @@ export function SkillsUniverseSection() {
                     transform: 'translate(-50%, -50%)',
                   }}
                   className={`absolute rounded-full border px-3 py-1.5 font-mono text-[11px] font-semibold whitespace-nowrap transition-all duration-300 sm:px-4 sm:py-2 sm:text-xs ${
-                    isActive
-                      ? 'z-20 scale-110 border-white bg-gradient-to-r from-[#e11d48] to-[#8b5cf6] text-white shadow-[0_0_28px_rgba(225,29,72,0.75)]'
-                      : isConnected
-                        ? 'z-10 border-[#a855f7] bg-[#1e0f38]/95 text-white shadow-[0_0_16px_rgba(139,92,246,0.5)]'
-                        : 'border-white/20 bg-[#0d071a]/85 text-[#c4b5fd] hover:border-[#8b5cf6]'
+                    !matchesFilter
+                      ? 'border-white/10 bg-[#0d071a]/60 text-[#c4b5fd]/35 opacity-45'
+                      : isActive
+                        ? 'z-20 scale-110 border-white bg-gradient-to-r from-[#e11d48] to-[#8b5cf6] text-white shadow-[0_0_28px_rgba(225,29,72,0.75)]'
+                        : isConnected
+                          ? 'z-10 border-[#a855f7] bg-[#1e0f38]/95 text-white shadow-[0_0_16px_rgba(139,92,246,0.5)]'
+                          : 'border-white/20 bg-[#0d071a]/85 text-[#c4b5fd] hover:border-[#8b5cf6]'
                   }`}
                 >
                   {node.name}

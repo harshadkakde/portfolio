@@ -105,7 +105,7 @@ export function App() {
 
       {/* Lazy-loaded Three.js 3D Particle & Neural Core Universe */}
       <Suspense fallback={null}>
-        <UniverseCanvas />
+        <UniverseCanvas activeSection={activeSection} introDone={introDone} />
       </Suspense>
 
       <CursorSpotlight />

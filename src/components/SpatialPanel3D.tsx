@@ -34,14 +34,23 @@ export function SpatialPanel3D({
           : 0;
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: outerRef.current,
+          start: 'top 92%',
+          end: 'bottom 8%',
+          scrub: 0.7,
+        },
+      });
+
+      tl.fromTo(
         panelRef.current,
         {
-          rotateX: isMobile ? 3 : 8,
+          rotateX: isMobile ? 3 : 9,
           rotateY: initialRotateY,
-          scale: isMobile ? 0.96 : 0.92,
-          opacity: 0.45,
-          y: isMobile ? 24 : 44,
+          scale: isMobile ? 0.96 : 0.91,
+          opacity: 0.4,
+          y: isMobile ? 22 : 48,
         },
         {
           rotateX: 0,
@@ -49,15 +58,28 @@ export function SpatialPanel3D({
           scale: 1,
           opacity: 1,
           y: 0,
+          duration: 0.35,
           ease: 'power2.out',
-          scrollTrigger: {
-            trigger: outerRef.current,
-            start: 'top 90%',
-            end: 'top 25%',
-            scrub: 0.65,
-          },
         }
-      );
+      )
+        .to(panelRef.current, {
+          rotateX: 0,
+          rotateY: 0,
+          scale: 1,
+          opacity: 1,
+          y: 0,
+          duration: 0.35,
+          ease: 'none',
+        })
+        .to(panelRef.current, {
+          rotateX: isMobile ? -2 : -6,
+          rotateY: -initialRotateY * 0.6,
+          scale: isMobile ? 0.97 : 0.94,
+          opacity: 0.55,
+          y: isMobile ? -12 : -26,
+          duration: 0.3,
+          ease: 'power2.in',
+        });
     }, outerRef);
 
     return () => ctx.revert();

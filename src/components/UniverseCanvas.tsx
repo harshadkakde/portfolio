@@ -1,15 +1,46 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { UniverseSection } from '../data/portfolioData';
+
+interface UniverseCanvasProps {
+  activeSection?: UniverseSection;
+  introDone?: boolean;
+}
+
+const SECTION_COLORS: Record<UniverseSection, { primary: number; secondary: number }> = {
+  hero: { primary: 0x8b5cf6, secondary: 0xe11d48 },
+  profiles: { primary: 0xe11d48, secondary: 0x8b5cf6 },
+  about: { primary: 0xa855f7, secondary: 0xf59e0b },
+  skills: { primary: 0x38bdf8, secondary: 0x8b5cf6 },
+  projects: { primary: 0xe11d48, secondary: 0xf59e0b },
+  journey: { primary: 0xf59e0b, secondary: 0x8b5cf6 },
+  achievements: { primary: 0x8b5cf6, secondary: 0x38bdf8 },
+  contact: { primary: 0x7c3aed, secondary: 0xe11d48 },
+};
 
 /**
  * Interactive Three.js 3D background universe featuring:
  * - Atmospheric 3D particle starfield in neon violet, crimson & gold
+ * - 3D spatial depth tunnel rings that the camera glides through on scroll
  * - Floating geometric neural core with wireframe + inner glow
- * - Mouse-responsive lighting & camera parallax
- * - Scroll-driven depth progression
+ * - Cinematic camera fly-in when entering the universe
+ * - Section-reactive lighting & mouse-responsive camera parallax
  */
-export function UniverseCanvas() {
+export function UniverseCanvas({
+  activeSection = 'hero',
+  introDone = true,
+}: UniverseCanvasProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const targetSectionRef = useRef<UniverseSection>(activeSection);
+  const introDoneRef = useRef<boolean>(introDone);
+
+  useEffect(() => {
+    targetSectionRef.current = activeSection;
+  }, [activeSection]);
+
+  useEffect(() => {
+    introDoneRef.current = introDone;
+  }, [introDone]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -18,7 +49,7 @@ export function UniverseCanvas() {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x05030a, 0.045);
+    scene.fog = new THREE.FogExp2(0x05030a, 0.04);
 
     const camera = new THREE.PerspectiveCamera(
       55,
@@ -26,7 +57,7 @@ export function UniverseCanvas() {
       0.1,
       100
     );
-    camera.position.set(0, 0, 12);
+    camera.position.set(0, 0, introDoneRef.current ? 12 : 21);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: window.innerWidth >= 768,
@@ -39,22 +70,23 @@ export function UniverseCanvas() {
     container.appendChild(renderer.domElement);
 
     // 1. Atmospheric 3D Particle Starfield
-    const particleCount = window.innerWidth < 768 ? 450 : 1200;
+    const particleCount = window.innerWidth < 768 ? 480 : 1350;
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
 
     const palette = [
-      new THREE.Color('#8b5cf6'), // Neon violet
-      new THREE.Color('#e11d48'), // Crimson
-      new THREE.Color('#f59e0b'), // Subtle gold
-      new THREE.Color('#c4b5fd'), // Soft lavender
+      new THREE.Color('#8b5cf6'),
+      new THREE.Color('#e11d48'),
+      new THREE.Color('#f59e0b'),
+      new THREE.Color('#38bdf8'),
+      new THREE.Color('#c4b5fd'),
     ];
 
     for (let i = 0; i < particleCount; i++) {
       const i3 = i * 3;
-      positions[i3] = (Math.random() - 0.5) * 42;
-      positions[i3 + 1] = (Math.random() - 0.5) * 38;
-      positions[i3 + 2] = (Math.random() - 0.5) * 32 - 4;
+      positions[i3] = (Math.random() - 0.5) * 44;
+      positions[i3 + 1] = (Math.random() - 0.5) * 40;
+      positions[i3 + 2] = (Math.random() - 0.5) * 38 - 6;
 
       const c = palette[Math.floor(Math.random() * palette.length)];
       colors[i3] = c.r;
@@ -67,10 +99,10 @@ export function UniverseCanvas() {
     particleGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
     const particleMat = new THREE.PointsMaterial({
-      size: 0.085,
+      size: 0.09,
       vertexColors: true,
       transparent: true,
-      opacity: 0.78,
+      opacity: 0.8,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
@@ -80,17 +112,17 @@ export function UniverseCanvas() {
 
     // 2. Floating 3D Geometric Neural Core
     const coreGroup = new THREE.Group();
-    coreGroup.position.set(2.4, 0.2, -2.5);
+    coreGroup.position.set(2.5, 0.2, -3);
     scene.add(coreGroup);
 
-    const outerGeo = new THREE.IcosahedronGeometry(2.5, 1);
+    const outerGeo = new THREE.IcosahedronGeometry(2.6, 1);
     const outerMat = new THREE.MeshStandardMaterial({
       color: 0x8b5cf6,
       emissive: 0x3b0764,
-      emissiveIntensity: 0.65,
+      emissiveIntensity: 0.7,
       wireframe: true,
       transparent: true,
-      opacity: 0.35,
+      opacity: 0.34,
     });
     const outerMesh = new THREE.Mesh(outerGeo, outerMat);
     coreGroup.add(outerMesh);
@@ -99,14 +131,14 @@ export function UniverseCanvas() {
     const innerMat = new THREE.MeshStandardMaterial({
       color: 0xe11d48,
       emissive: 0x9f1239,
-      emissiveIntensity: 0.55,
+      emissiveIntensity: 0.6,
       roughness: 0.25,
       metalness: 0.85,
     });
     const innerMesh = new THREE.Mesh(innerGeo, innerMat);
     coreGroup.add(innerMesh);
 
-    const ringGeo = new THREE.TorusGeometry(3.4, 0.02, 16, 100);
+    const ringGeo = new THREE.TorusGeometry(3.5, 0.02, 16, 100);
     const ringMat = new THREE.MeshBasicMaterial({
       color: 0xf59e0b,
       transparent: true,
@@ -116,17 +148,36 @@ export function UniverseCanvas() {
     ringMesh.rotation.x = Math.PI / 2.6;
     coreGroup.add(ringMesh);
 
-    // 3. Mouse-Responsive Cinematic Lighting
-    const ambient = new THREE.AmbientLight(0x2e1065, 1.2);
+    // 3. Spatial Depth Tunnel Rings along Z-axis
+    const tunnelRings: THREE.Mesh[] = [];
+    const tunnelGeo = new THREE.TorusGeometry(7.5, 0.015, 8, 96);
+    const tunnelMat = new THREE.MeshBasicMaterial({
+      color: 0x8b5cf6,
+      transparent: true,
+      opacity: 0.14,
+    });
+
+    for (let i = 0; i < 4; i++) {
+      const mesh = new THREE.Mesh(tunnelGeo, tunnelMat);
+      mesh.position.set(0, -i * 0.5, -4 - i * 4.5);
+      scene.add(mesh);
+      tunnelRings.push(mesh);
+    }
+
+    // 4. Mouse-Responsive & Section-Reactive Cinematic Lighting
+    const ambient = new THREE.AmbientLight(0x2e1065, 1.25);
     scene.add(ambient);
 
-    const violetLight = new THREE.PointLight(0x8b5cf6, 18, 30);
-    violetLight.position.set(-5, 4, 6);
-    scene.add(violetLight);
+    const primaryLight = new THREE.PointLight(0x8b5cf6, 20, 34);
+    primaryLight.position.set(-5, 4, 6);
+    scene.add(primaryLight);
 
-    const crimsonLight = new THREE.PointLight(0xe11d48, 16, 30);
-    crimsonLight.position.set(5, -3, 5);
-    scene.add(crimsonLight);
+    const secondaryLight = new THREE.PointLight(0xe11d48, 18, 34);
+    secondaryLight.position.set(5, -3, 5);
+    scene.add(secondaryLight);
+
+    const targetPrimaryColor = new THREE.Color(0x8b5cf6);
+    const targetSecondaryColor = new THREE.Color(0xe11d48);
 
     let mouseX = 0;
     let mouseY = 0;
@@ -149,7 +200,7 @@ export function UniverseCanvas() {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
-      coreGroup.position.x = window.innerWidth < 768 ? 0 : 2.4;
+      coreGroup.position.x = window.innerWidth < 768 ? 0 : 2.5;
     };
 
     handleResize();
@@ -166,9 +217,14 @@ export function UniverseCanvas() {
         return;
       }
       const elapsed = clock.getElapsedTime();
+      const paletteForSection = SECTION_COLORS[targetSectionRef.current];
+      targetPrimaryColor.setHex(paletteForSection.primary);
+      targetSecondaryColor.setHex(paletteForSection.secondary);
+      primaryLight.color.lerp(targetPrimaryColor, 0.04);
+      secondaryLight.color.lerp(targetSecondaryColor, 0.04);
 
       if (!prefersReducedMotion) {
-        particles.rotation.y = elapsed * 0.025 + mouseX * 0.08;
+        particles.rotation.y = elapsed * 0.024 + mouseX * 0.09;
         particles.rotation.x = elapsed * 0.01 + mouseY * 0.05;
 
         outerMesh.rotation.y = elapsed * 0.18;
@@ -177,18 +233,22 @@ export function UniverseCanvas() {
         innerMesh.rotation.y = -elapsed * 0.32;
         innerMesh.rotation.z = elapsed * 0.2;
 
-        ringMesh.rotation.z = elapsed * 0.15;
+        ringMesh.rotation.z = elapsed * 0.16;
 
-        // Smooth mouse-responsive light & camera depth
-        violetLight.position.x = -4 + mouseX * 3.5;
-        violetLight.position.y = 3 + mouseY * 3;
-        crimsonLight.position.x = 4 - mouseX * 3;
-        crimsonLight.position.y = -2 - mouseY * 2.5;
+        tunnelRings.forEach((ring, idx) => {
+          ring.rotation.z = elapsed * 0.03 * (idx % 2 === 0 ? 1 : -1);
+        });
 
-        camera.position.x += (mouseX * 0.85 - camera.position.x) * 0.04;
-        camera.position.y += (mouseY * 0.55 - scrollProgress * 2.2 - camera.position.y) * 0.04;
-        camera.position.z += (12 - scrollProgress * 3.5 - camera.position.z) * 0.04;
-        camera.lookAt(0, -scrollProgress * 1.4, -2);
+        primaryLight.position.x = -4.5 + mouseX * 3.8;
+        primaryLight.position.y = 3 + mouseY * 3;
+        secondaryLight.position.x = 4.5 - mouseX * 3.2;
+        secondaryLight.position.y = -2 - mouseY * 2.5;
+
+        const targetZ = introDoneRef.current ? 11.8 - scrollProgress * 5.2 : 20;
+        camera.position.x += (mouseX * 0.95 - camera.position.x) * 0.045;
+        camera.position.y += (mouseY * 0.6 - scrollProgress * 2.6 - camera.position.y) * 0.045;
+        camera.position.z += (targetZ - camera.position.z) * 0.05;
+        camera.lookAt(0, -scrollProgress * 1.6, -4);
       }
 
       renderer.render(scene, camera);
@@ -210,6 +270,8 @@ export function UniverseCanvas() {
       innerMat.dispose();
       ringGeo.dispose();
       ringMat.dispose();
+      tunnelGeo.dispose();
+      tunnelMat.dispose();
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);
