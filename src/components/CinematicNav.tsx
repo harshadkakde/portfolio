@@ -14,7 +14,8 @@ const CHAPTERS: { id: UniverseSection; label: string }[] = [
   { id: 'skills', label: '04 Universe' },
   { id: 'projects', label: '05 Originals' },
   { id: 'journey', label: '06 Journey' },
-  { id: 'contact', label: '07 Finale' },
+  { id: 'achievements', label: '07 Achievements' },
+  { id: 'contact', label: '08 Finale' },
 ];
 
 export function CinematicNav({ activeSection, onJump }: CinematicNavProps) {

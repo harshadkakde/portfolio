@@ -26,6 +26,11 @@ const ProjectsShowcaseSection = lazy(() =>
 const JourneySection = lazy(() =>
   import('./sections/JourneySection').then((m) => ({ default: m.JourneySection }))
 );
+const AchievementsSection = lazy(() =>
+  import('./sections/AchievementsSection').then((m) => ({
+    default: m.AchievementsSection,
+  }))
+);
 const ContactFinaleSection = lazy(() =>
   import('./sections/ContactFinaleSection').then((m) => ({
     default: m.ContactFinaleSection,
@@ -39,6 +44,7 @@ const SECTION_IDS: UniverseSection[] = [
   'skills',
   'projects',
   'journey',
+  'achievements',
   'contact',
 ];
 
@@ -49,6 +55,7 @@ const SCENE_ATMOSPHERE: Record<UniverseSection, string> = {
   skills: 'radial-gradient(circle at 75% 45%, rgba(56, 189, 248, 0.14), transparent 60%)',
   projects: 'radial-gradient(circle at 40% 50%, rgba(225, 29, 72, 0.2), transparent 60%)',
   journey: 'radial-gradient(circle at 60% 50%, rgba(245, 158, 11, 0.14), transparent 60%)',
+  achievements: 'radial-gradient(circle at 50% 45%, rgba(139, 92, 246, 0.2), transparent 60%)',
   contact: 'radial-gradient(circle at 50% 70%, rgba(124, 58, 237, 0.16), transparent 65%)',
 };
 
@@ -142,6 +149,10 @@ export function App() {
 
           <SpatialPanel3D tiltDirection="right">
             <JourneySection />
+          </SpatialPanel3D>
+
+          <SpatialPanel3D tiltDirection="left">
+            <AchievementsSection />
           </SpatialPanel3D>
 
           <SpatialPanel3D tiltDirection="center">

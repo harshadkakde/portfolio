@@ -5,6 +5,7 @@ export type UniverseSection =
   | 'skills'
   | 'projects'
   | 'journey'
+  | 'achievements'
   | 'contact';
 
 export interface ProfileCardItem {
@@ -226,5 +227,146 @@ export const JOURNEY_MILESTONES: JourneyMilestone[] = [
     organization: 'Bhansali Vidhya Mandir Public School',
     description: 'Completed Secondary education with 81.00% under CBSE.',
     type: 'education',
+  },
+];
+
+export type CertificateCategory =
+  | 'All Certificates'
+  | 'Technical Events'
+  | 'Workshops'
+  | 'Professional Skills'
+  | 'Learning & Development';
+
+export interface CertificateItem {
+  id: string;
+  title: string;
+  issuer: string;
+  category: Exclude<CertificateCategory, 'All Certificates'>;
+  subtitle: string;
+  date: string;
+  credentialId?: string;
+  details: string;
+  pdfUrl: string;
+  downloadName: string;
+  accent: 'violet' | 'crimson' | 'gold' | 'cyan';
+}
+
+export const CERTIFICATE_CATEGORIES: CertificateCategory[] = [
+  'All Certificates',
+  'Technical Events',
+  'Workshops',
+  'Professional Skills',
+  'Learning & Development',
+];
+
+export const CERTIFICATES: CertificateItem[] = [
+  {
+    id: 'hackerrank-tech-escape-room',
+    title: 'Certificate of Participation',
+    issuer: 'HackerRank',
+    category: 'Technical Events',
+    subtitle: 'Tech Escape Room – Hack the System',
+    date: '2026',
+    details:
+      'Represented Team Warriors at Bansal Institute of Science and Technology, Bhopal — coding, debugging, and logical challenges in a time-bound environment.',
+    pdfUrl: '/assets/certificates/hackerrank-tech-escape-room.pdf',
+    downloadName: 'Harshad-Kakde-HackerRank-Tech-Escape-Room.pdf',
+    accent: 'violet',
+  },
+  {
+    id: 'mlsa-tech-escape-room',
+    title: 'Certificate of Participation',
+    issuer: 'Microsoft Learn Student Ambassador',
+    category: 'Technical Events',
+    subtitle: 'Tech Escape Room – Hack the System',
+    date: '2026',
+    details:
+      'Represented Team Warriors at Bansal Institute of Science and Technology, Bhopal, demonstrating problem-solving and analytical skills.',
+    pdfUrl: '/assets/certificates/mlsa-tech-escape-room.pdf',
+    downloadName: 'Harshad-Kakde-MLSA-Tech-Escape-Room.pdf',
+    accent: 'cyan',
+  },
+  {
+    id: 'google-ambassador-tech-escape-room',
+    title: 'Certificate of Participation',
+    issuer: 'Google Student Ambassador Program',
+    category: 'Technical Events',
+    subtitle: 'Tech Escape Room – Hack the System',
+    date: '8 April 2026',
+    credentialId: 'CERT-2026-0007',
+    details:
+      'Represented Team Warriors at Bansal Institute of Science and Technology, Bhopal in coding, debugging, and logical challenges.',
+    pdfUrl: '/assets/certificates/google-ambassador-tech-escape-room.pdf',
+    downloadName: 'Harshad-Kakde-Google-Student-Ambassador-Tech-Escape-Room.pdf',
+    accent: 'gold',
+  },
+  {
+    id: 'promptwars-devlinkhub',
+    title: 'Certificate of Participation',
+    issuer: 'PromptWars × DevLinkHub',
+    category: 'Technical Events',
+    subtitle: '8-Hour AI Buildathon • BIST, Bhopal',
+    date: '01 Dec 2026',
+    credentialId: 'CERT-2026-0201',
+    details:
+      '8-hour AI Buildathon organized with Bansal Institute of Science and Technology, Google for Developers, H2S, and DNDC.',
+    pdfUrl: '/assets/certificates/promptwars-devlinkhub-buildathon.pdf',
+    downloadName: 'Harshad-Kakde-PromptWars-DevLinkHub-Buildathon.pdf',
+    accent: 'crimson',
+  },
+  {
+    id: 'bharatxr-snap-ar',
+    title: 'Certificate of Participation',
+    issuer: 'BharatXR × Snap AR × Arexa',
+    category: 'Workshops',
+    subtitle: 'Build for Snap — AR Lens Workshop',
+    date: 'December 2025',
+    credentialId: 'BXRUID-A32486BC',
+    details:
+      'Hands-on workshop and creativity in building Snapchat Augmented Reality lenses using Lens Studio.',
+    pdfUrl: '/assets/certificates/bharatxr-snap-ar-build-for-snap.pdf',
+    downloadName: 'Harshad-Kakde-BharatXR-SnapAR-Build-For-Snap.pdf',
+    accent: 'gold',
+  },
+  {
+    id: 'harvard-cs50-python',
+    title: "CS50's Introduction to Programming with Python",
+    issuer: 'Harvard University (CS50)',
+    category: 'Learning & Development',
+    subtitle: 'CS50P Official Certificate',
+    date: '2026',
+    details:
+      'Completed Harvard University CS50P curriculum covering Pythonic problem-solving, functions, libraries, unit tests, and OOP.',
+    pdfUrl: '/assets/certificates/harvard-cs50-python.pdf',
+    downloadName: 'Harshad-Kakde-Harvard-CS50-Python.pdf',
+    accent: 'crimson',
+  },
+  {
+    id: 'saylor-prdv102',
+    title: 'PRDV102: Resume Writing',
+    issuer: 'Saylor Academy',
+    category: 'Professional Skills',
+    subtitle: 'Duration: 8 Hours',
+    date: 'November 4, 2025',
+    credentialId: '9334602255HK',
+    details:
+      'Completed Saylor Academy PRDV102 course on professional resume structure, clarity, and career communication.',
+    pdfUrl: '/assets/certificates/saylor-prdv102-resume-writing.pdf',
+    downloadName: 'Harshad-Kakde-Saylor-PRDV102-Resume-Writing.pdf',
+    accent: 'violet',
+  },
+  {
+    id: 'saylor-prdv103',
+    title: 'PRDV103: Interviewing Skills',
+    issuer: 'Saylor Academy',
+    category: 'Professional Skills',
+    subtitle: 'Duration: 4 Hours',
+    date: 'September 24, 2025',
+    credentialId: '6075156298HK',
+    details:
+      'Completed Saylor Academy PRDV103 course on structured technical and behavioral interview preparation.',
+    pdfUrl: '/assets/certificates/saylor-prdv103-interviewing-skills.pdf',
+    downloadName: 'Harshad-Kakde-Saylor-PRDV103-Interviewing-Skills.pdf',
+    accent: 'cyan',
   },
 ];
