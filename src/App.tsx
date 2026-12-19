@@ -2,7 +2,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { UniverseSection } from './data/portfolioData';
 import { useBackgroundAudio } from './hooks/useBackgroundAudio';
 import { UniverseCanvas } from './components/UniverseCanvas';
+import { NetflixIntro } from './components/NetflixIntro';
 import { CinematicNav } from './components/CinematicNav';
+import { SpatialPanel3D } from './components/SpatialPanel3D';
 import { HeroSection } from './sections/HeroSection';
 import { ProfilesSection } from './sections/ProfilesSection';
 import { AboutSection } from './sections/AboutSection';
@@ -21,9 +23,20 @@ const SECTION_IDS: UniverseSection[] = [
   'contact',
 ];
 
+const SCENE_ATMOSPHERE: Record<UniverseSection, string> = {
+  hero: 'radial-gradient(circle at 50% 25%, rgba(139, 92, 246, 0.22), transparent 60%)',
+  profiles: 'radial-gradient(circle at 50% 45%, rgba(225, 29, 72, 0.18), transparent 60%)',
+  about: 'radial-gradient(circle at 25% 50%, rgba(168, 85, 247, 0.2), transparent 60%)',
+  skills: 'radial-gradient(circle at 75% 45%, rgba(56, 189, 248, 0.14), transparent 60%)',
+  projects: 'radial-gradient(circle at 40% 50%, rgba(225, 29, 72, 0.2), transparent 60%)',
+  journey: 'radial-gradient(circle at 60% 50%, rgba(245, 158, 11, 0.14), transparent 60%)',
+  contact: 'radial-gradient(circle at 50% 70%, rgba(124, 58, 237, 0.16), transparent 65%)',
+};
+
 export function App() {
+  const [introDone, setIntroDone] = useState(false);
   const [activeSection, setActiveSection] = useState<UniverseSection>('hero');
-  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [soundEnabled, setSoundEnabled] = useState(false);
   useBackgroundAudio(soundEnabled);
 
   const handleJump = useCallback((sectionId: UniverseSection) => {
@@ -56,8 +69,17 @@ export function App() {
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[#05030a] text-[#f3effa]">
+      {!introDone && <NetflixIntro onEnter={() => setIntroDone(true)} />}
+
       {/* Real-time Three.js 3D Particle & Neural Core Universe */}
       <UniverseCanvas />
+
+      {/* Evolving Scene Atmosphere Lighting */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 transition-all duration-700"
+        style={{ background: SCENE_ATMOSPHERE[activeSection] }}
+      />
 
       {/* Subtle Cinematic Film Grain */}
       <div aria-hidden="true" className="film-grain fixed inset-0 z-10" />
@@ -70,15 +92,33 @@ export function App() {
         onToggleSound={() => setSoundEnabled((prev) => !prev)}
       />
 
-      {/* Immersive Scroll Storytelling */}
+      {/* Entire Website as Floating 3D Spatial Panels */}
       <main className="relative z-20">
         <HeroSection onEnterUniverse={handleJump} />
-        <ProfilesSection onSelectProfile={handleJump} />
-        <AboutSection />
-        <SkillsUniverseSection />
-        <ProjectsShowcaseSection />
-        <JourneySection />
-        <ContactFinaleSection />
+
+        <SpatialPanel3D tiltDirection="center">
+          <ProfilesSection onSelectProfile={handleJump} />
+        </SpatialPanel3D>
+
+        <SpatialPanel3D tiltDirection="left">
+          <AboutSection />
+        </SpatialPanel3D>
+
+        <SpatialPanel3D tiltDirection="right">
+          <SkillsUniverseSection />
+        </SpatialPanel3D>
+
+        <SpatialPanel3D tiltDirection="left">
+          <ProjectsShowcaseSection />
+        </SpatialPanel3D>
+
+        <SpatialPanel3D tiltDirection="right">
+          <JourneySection />
+        </SpatialPanel3D>
+
+        <SpatialPanel3D tiltDirection="center">
+          <ContactFinaleSection />
+        </SpatialPanel3D>
       </main>
     </div>
   );

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { BrainCircuit, Code2, Sparkles, ArrowUpRight } from 'lucide-react';
 import { NETFLIX_PROFILES, ProfileCardItem, UniverseSection } from '../data/portfolioData';
@@ -10,7 +11,7 @@ interface ProfilesSectionProps {
 function ProfileArtwork({ id }: { id: ProfileCardItem['id'] }) {
   if (id === 'aiml') {
     return (
-      <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-[#2e0b22] via-[#1c0a2e] to-[#090412] border border-white/10">
+      <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#2e0b22] via-[#1c0a2e] to-[#090412]">
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
@@ -29,7 +30,7 @@ function ProfileArtwork({ id }: { id: ProfileCardItem['id'] }) {
 
   if (id === 'software') {
     return (
-      <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-[#140e36] via-[#100926] to-[#070412] border border-white/10">
+      <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#140e36] via-[#100926] to-[#070412]">
         <motion.div
           animate={{ y: [-4, 4, -4] }}
           transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
@@ -42,7 +43,7 @@ function ProfileArtwork({ id }: { id: ProfileCardItem['id'] }) {
   }
 
   return (
-    <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-[#2a1507] via-[#220a1f] to-[#090412] border border-white/10">
+    <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#2a1507] via-[#220a1f] to-[#090412]">
       <motion.div
         animate={{ rotate: [0, 8, -8, 0] }}
         transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
@@ -55,6 +56,16 @@ function ProfileArtwork({ id }: { id: ProfileCardItem['id'] }) {
 }
 
 export function ProfilesSection({ onSelectProfile }: ProfilesSectionProps) {
+  const [zoomingId, setZoomingId] = useState<string | null>(null);
+
+  const handleCardClick = (item: ProfileCardItem) => {
+    setZoomingId(item.id);
+    setTimeout(() => {
+      onSelectProfile(item.targetSection);
+      setZoomingId(null);
+    }, 280);
+  };
+
   return (
     <section
       id="profiles"
@@ -75,57 +86,60 @@ export function ProfilesSection({ onSelectProfile }: ProfilesSectionProps) {
           Choose Your Experience
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-sm text-[#c4b5fd]/80 sm:text-base">
-          Select a discipline below to jump directly into that dimension of my engineering universe.
+          Select a profile to zoom directly into that dimension of my developer universe.
         </p>
       </motion.div>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-        {NETFLIX_PROFILES.map((item, idx) => (
-          <motion.div
-            key={item.id}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ delay: idx * 0.1, duration: 0.5 }}
-          >
-            <Tilt3DCard intensity={11}>
-              <button
-                type="button"
-                onClick={() => onSelectProfile(item.targetSection)}
-                className="cinema-glass group flex h-full w-full flex-col justify-between rounded-2xl p-5 text-left transition-all duration-300 hover:scale-[1.02] hover:border-white/35"
-                style={{
-                  boxShadow: `0 20px 50px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.06)`,
-                }}
-              >
-                <div>
-                  <ProfileArtwork id={item.id} />
+        {NETFLIX_PROFILES.map((item, idx) => {
+          const isZooming = zoomingId === item.id;
+          return (
+            <motion.div
+              key={item.id}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              animate={isZooming ? { scale: 1.07, opacity: 0.8 } : { scale: 1, opacity: 1 }}
+              transition={{ delay: idx * 0.08, duration: 0.35 }}
+            >
+              <Tilt3DCard intensity={12}>
+                <div className="group relative h-full rounded-2xl p-[1px] transition-all duration-300 hover:bg-gradient-to-br hover:from-[#e11d48] hover:via-[#8b5cf6] hover:to-[#f59e0b]">
+                  <button
+                    type="button"
+                    onClick={() => handleCardClick(item)}
+                    className="cinema-glass flex h-full w-full flex-col justify-between rounded-2xl p-5 text-left transition-all duration-300"
+                  >
+                    <div>
+                      <ProfileArtwork id={item.id} />
 
-                  <div className="mt-5 flex items-center justify-between">
-                    <span className="font-mono text-[11px] tracking-[0.2em] text-[#f59e0b]">
-                      {item.badge}
-                    </span>
-                    <ArrowUpRight className="h-4 w-4 text-[#a855f7] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
-                  </div>
+                      <div className="mt-5 flex items-center justify-between">
+                        <span className="font-mono text-[11px] tracking-[0.2em] text-[#f59e0b]">
+                          {item.badge}
+                        </span>
+                        <ArrowUpRight className="h-4 w-4 text-[#a855f7] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                      </div>
 
-                  <h3 className="font-display mt-2 text-2xl font-bold text-white group-hover:text-[#f43f5e]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 font-mono text-xs text-[#c4b5fd]">
-                    {item.tagline}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-[#d4cde8]/85">
-                    {item.description}
-                  </p>
+                      <h3 className="font-display mt-2 text-xl font-bold text-white group-hover:text-[#f43f5e] sm:text-2xl">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 font-mono text-xs text-[#c4b5fd]">
+                        {item.tagline}
+                      </p>
+                      <p className="mt-3 text-sm leading-relaxed text-[#d4cde8]/85">
+                        {item.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 flex items-center gap-2 border-t border-white/10 pt-3 font-mono text-xs text-[#f43f5e]">
+                      <span>ENTER PROFILE</span>
+                      <span className="transition-transform group-hover:translate-x-1">→</span>
+                    </div>
+                  </button>
                 </div>
-
-                <div className="mt-6 flex items-center gap-2 border-t border-white/10 pt-3 font-mono text-xs text-[#f43f5e]">
-                  <span>EXPLORE CHAPTER</span>
-                  <span className="transition-transform group-hover:translate-x-1">→</span>
-                </div>
-              </button>
-            </Tilt3DCard>
-          </motion.div>
-        ))}
+              </Tilt3DCard>
+            </motion.div>
+          );
+        })}
       </div>
     </section>
   );

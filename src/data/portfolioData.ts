@@ -62,7 +62,7 @@ export const PROFILE = {
   linkedinUrl: 'https://www.linkedin.com/in/harshad-kakde-446b0b380',
   photo: '/assets/harshad-suit.jpg',
   story:
-    'B.Tech first-year Artificial Intelligence & Machine Learning student at Bansal Institute Of Science & Technology (RGPV University, Bhopal), seeking hands-on opportunities to strengthen my technical foundation and build meaningful AI and software systems.',
+    'I am an engineering student exploring how intelligence, technology, and creativity can solve real-world problems. Currently pursuing B.Tech in Artificial Intelligence & Machine Learning at Bansal Institute Of Science & Technology (RGPV University, Bhopal).',
   strengths: [
     'Problem-Solving',
     'Communication',
@@ -75,10 +75,10 @@ export const PROFILE = {
 export const NETFLIX_PROFILES: ProfileCardItem[] = [
   {
     id: 'aiml',
-    title: 'AI & Machine Learning',
-    tagline: 'Root Cause Intelligence & Applied AI',
+    title: 'AI & MACHINE LEARNING',
+    tagline: 'Root Cause Intelligence & Neural Logic',
     description:
-      'Exploring machine learning foundations, Python workflows, and AI-driven problem solving.',
+      'Exploring Artificial Intelligence, Machine Learning, Python workflows, and intelligent problem solving.',
     targetSection: 'skills',
     accentFrom: '#e11d48',
     accentTo: '#7c3aed',
@@ -87,10 +87,10 @@ export const NETFLIX_PROFILES: ProfileCardItem[] = [
   },
   {
     id: 'software',
-    title: 'Software Development',
-    tagline: 'Python, C++ & Web Engineering',
+    title: 'SOFTWARE ENGINEERING',
+    tagline: 'Python, C++ & Full-Stack Systems',
     description:
-      'Building clean, structured software with C++, Python, modern web technologies, and Git.',
+      'Building structured software with C++, Python, Web Development, Git, and GitHub.',
     targetSection: 'projects',
     accentFrom: '#8b5cf6',
     accentTo: '#3b82f6',
@@ -99,11 +99,11 @@ export const NETFLIX_PROFILES: ProfileCardItem[] = [
   },
   {
     id: 'creative',
-    title: 'Creative Projects',
-    tagline: 'Interactive 3D & Storytelling',
+    title: 'CREATIVE TECHNOLOGY',
+    tagline: '3D WebGL & Cinematic Interfaces',
     description:
-      'Crafting memorable digital experiences that combine engineering discipline with cinematic UI.',
-    targetSection: 'journey',
+      'Combining engineering discipline with interactive 3D motion, lighting, and digital storytelling.',
+    targetSection: 'about',
     accentFrom: '#f59e0b',
     accentTo: '#e11d48',
     glowColor: 'rgba(245, 158, 11, 0.4)',
