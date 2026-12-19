@@ -1,12 +1,10 @@
 import { useState } from 'react';
-import { Menu, X, Volume2, VolumeX } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { PROFILE, UniverseSection } from '../data/portfolioData';
 
 interface CinematicNavProps {
   activeSection: UniverseSection;
   onJump: (section: UniverseSection) => void;
-  soundEnabled: boolean;
-  onToggleSound: () => void;
 }
 
 const CHAPTERS: { id: UniverseSection; label: string }[] = [
@@ -19,12 +17,7 @@ const CHAPTERS: { id: UniverseSection; label: string }[] = [
   { id: 'contact', label: '07 Finale' },
 ];
 
-export function CinematicNav({
-  activeSection,
-  onJump,
-  soundEnabled,
-  onToggleSound,
-}: CinematicNavProps) {
+export function CinematicNav({ activeSection, onJump }: CinematicNavProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -65,32 +58,14 @@ export function CinematicNav({
           })}
         </nav>
 
-        {/* Right Controls: Sound Toggle + Mobile Menu */}
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onToggleSound}
-            aria-label={soundEnabled ? 'Mute background audio' : 'Play background audio'}
-            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 font-mono text-[11px] transition ${
-              soundEnabled
-                ? 'border-[#8b5cf6]/60 bg-[#8b5cf6]/15 text-[#ddd6fe] hover:border-[#e11d48]'
-                : 'border-white/15 bg-white/5 text-[#9ca3af] hover:text-white'
-            }`}
-          >
-            {soundEnabled ? (
-              <Volume2 className="h-3.5 w-3.5 text-[#f43f5e]" />
-            ) : (
-              <VolumeX className="h-3.5 w-3.5" />
-            )}
-            <span className="hidden sm:inline">{soundEnabled ? 'AUDIO ON' : 'AUDIO OFF'}</span>
-          </button>
-
+        {/* Right Controls: Mobile Menu */}
+        <div className="flex items-center gap-2 lg:hidden">
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle chapters menu"
             aria-expanded={mobileOpen}
-            className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 p-2 text-white lg:hidden"
+            className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 p-2 text-white"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>

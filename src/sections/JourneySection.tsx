@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Award, GraduationCap, Rocket } from 'lucide-react';
@@ -19,41 +20,27 @@ export function JourneySection() {
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion || !sectionRef.current) return;
+    if (prefersReducedMotion || !sectionRef.current || !railRef.current) return;
 
     const ctx = gsap.context(() => {
-      if (railRef.current) {
-        gsap.fromTo(
-          railRef.current,
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: 'none',
-            transformOrigin: 'top center',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top 65%',
-              end: 'bottom 75%',
-              scrub: 0.6,
-            },
-          }
-        );
-      }
-
-      gsap.from('.journey-card', {
-        y: 28,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.1,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 75%',
-          once: true,
-        },
-      });
+      gsap.fromTo(
+        railRef.current,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: 'none',
+          transformOrigin: 'top center',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 75%',
+            end: 'bottom 80%',
+            scrub: 0.5,
+          },
+        }
+      );
     }, sectionRef);
 
+    ScrollTrigger.refresh();
     return () => ctx.revert();
   }, []);
 
@@ -85,19 +72,23 @@ export function JourneySection() {
           className="absolute top-2 bottom-2 left-3.5 w-[2px] bg-gradient-to-b from-[#e11d48] via-[#8b5cf6] to-[#f59e0b] shadow-[0_0_16px_rgba(139,92,246,0.75)]"
         />
 
-        {JOURNEY_MILESTONES.map((item) => {
+        {JOURNEY_MILESTONES.map((item, idx) => {
           const isFocused = activeId === item.id;
           return (
-            <button
+            <motion.button
               key={item.id}
               type="button"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ delay: idx * 0.06, duration: 0.4 }}
               onMouseEnter={() => setActiveId(item.id)}
               onFocus={() => setActiveId(item.id)}
               onClick={() => setActiveId(item.id)}
-              className={`journey-card cinema-glass relative block w-full rounded-2xl p-6 text-left transition-all duration-300 ${
+              className={`cinema-glass relative block w-full rounded-2xl p-6 text-left transition-all duration-300 ${
                 isFocused
                   ? 'border-[#f43f5e]/60 shadow-[0_0_32px_rgba(139,92,246,0.28)]'
-                  : 'border-white/10 opacity-85 hover:opacity-100'
+                  : 'border-white/10 opacity-90 hover:opacity-100'
               }`}
             >
               <span
@@ -125,7 +116,7 @@ export function JourneySection() {
               <p className="mt-3 text-sm leading-relaxed text-[#d4cde8]/90">
                 {item.description}
               </p>
-            </button>
+            </motion.button>
           );
         })}
       </div>

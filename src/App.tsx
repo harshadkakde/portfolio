@@ -1,6 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { UniverseSection } from './data/portfolioData';
-import { useBackgroundAudio } from './hooks/useBackgroundAudio';
 import { CursorSpotlight } from './components/CursorSpotlight';
 import { NetflixIntro } from './components/NetflixIntro';
 import { CinematicNav } from './components/CinematicNav';
@@ -56,8 +55,6 @@ const SCENE_ATMOSPHERE: Record<UniverseSection, string> = {
 export function App() {
   const [introDone, setIntroDone] = useState(false);
   const [activeSection, setActiveSection] = useState<UniverseSection>('hero');
-  const [soundEnabled, setSoundEnabled] = useState(false);
-  useBackgroundAudio(soundEnabled);
 
   const handleJump = useCallback((sectionId: UniverseSection) => {
     setActiveSection(sectionId);
@@ -120,8 +117,6 @@ export function App() {
       <CinematicNav
         activeSection={activeSection}
         onJump={handleJump}
-        soundEnabled={soundEnabled}
-        onToggleSound={() => setSoundEnabled((prev) => !prev)}
       />
 
       {/* Entire Website as Floating 3D Spatial Panels */}
