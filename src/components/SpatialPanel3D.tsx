@@ -24,18 +24,24 @@ export function SpatialPanel3D({
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion || !outerRef.current || !panelRef.current) return;
 
-    const initialRotateY =
-      tiltDirection === 'left' ? -6 : tiltDirection === 'right' ? 6 : 0;
+    const isMobile = window.innerWidth < 768;
+    const initialRotateY = isMobile
+      ? 0
+      : tiltDirection === 'left'
+        ? -6
+        : tiltDirection === 'right'
+          ? 6
+          : 0;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
         panelRef.current,
         {
-          rotateX: 8,
+          rotateX: isMobile ? 3 : 8,
           rotateY: initialRotateY,
-          scale: 0.92,
-          opacity: 0.35,
-          y: 44,
+          scale: isMobile ? 0.96 : 0.92,
+          opacity: 0.45,
+          y: isMobile ? 24 : 44,
         },
         {
           rotateX: 0,

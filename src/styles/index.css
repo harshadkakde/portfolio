@@ -41,9 +41,13 @@
     background: #07040d;
   }
 
-  ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #8b5cf6, #e11d48);
-    border-radius: 999px;
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #a855f7, #f43f5e);
+  }
+
+  :focus-visible {
+    outline: 2px solid #f59e0b;
+    outline-offset: 3px;
   }
 }
 

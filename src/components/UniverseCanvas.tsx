@@ -29,17 +29,17 @@ export function UniverseCanvas() {
     camera.position.set(0, 0, 12);
 
     const renderer = new THREE.WebGLRenderer({
-      antialias: true,
+      antialias: window.innerWidth >= 768,
       alpha: true,
       powerPreference: 'high-performance',
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.35 : 1.75));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setClearColor(0x05030a, 0);
     container.appendChild(renderer.domElement);
 
     // 1. Atmospheric 3D Particle Starfield
-    const particleCount = window.innerWidth < 768 ? 700 : 1400;
+    const particleCount = window.innerWidth < 768 ? 450 : 1200;
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
 
@@ -161,6 +161,10 @@ export function UniverseCanvas() {
     const clock = new THREE.Clock();
 
     const animate = () => {
+      if (document.hidden) {
+        animId = requestAnimationFrame(animate);
+        return;
+      }
       const elapsed = clock.getElapsedTime();
 
       if (!prefersReducedMotion) {

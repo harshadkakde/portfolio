@@ -166,6 +166,8 @@ export function HeroSection({ onEnterUniverse }: HeroSectionProps) {
                   <img
                     src={PROFILE.photo}
                     alt="Harshad Kakde formal suit portrait"
+                    loading="eager"
+                    decoding="async"
                     className="h-[380px] w-full object-cover object-top sm:h-[440px]"
                   />
                   <div

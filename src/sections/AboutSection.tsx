@@ -49,6 +49,8 @@ export function AboutSection() {
                 <img
                   src={PROFILE.photo}
                   alt="Harshad Kakde portrait"
+                  loading="lazy"
+                  decoding="async"
                   className="h-80 w-full object-cover object-top sm:h-[410px]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#05030a] via-transparent to-transparent" />

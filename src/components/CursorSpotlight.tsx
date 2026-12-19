@@ -1,28 +1,51 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 /**
- * Subtle global cursor spotlight + top cinematic scroll-progress laser.
+ * Zero-re-render global cursor spotlight + top cinematic scroll-progress laser.
+ * Updates DOM styles directly inside requestAnimationFrame.
  */
 export function CursorSpotlight() {
-  const [pos, setPos] = useState({ x: -500, y: -500 });
-  const [scrollRatio, setScrollRatio] = useState(0);
+  const laserRef = useRef<HTMLDivElement | null>(null);
+  const spotRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+    let rafId = 0;
+    let pendingX = -500;
+    let pendingY = -500;
+    let needsSpotUpdate = false;
+
     const onMove = (e: MouseEvent) => {
-      setPos({ x: e.clientX, y: e.clientY });
+      if (isCoarsePointer) return;
+      pendingX = e.clientX;
+      pendingY = e.clientY;
+      if (!needsSpotUpdate) {
+        needsSpotUpdate = true;
+        rafId = requestAnimationFrame(() => {
+          if (spotRef.current) {
+            spotRef.current.style.background = `radial-gradient(520px circle at ${pendingX}px ${pendingY}px, rgba(139, 92, 246, 0.09), transparent 65%)`;
+          }
+          needsSpotUpdate = false;
+        });
+      }
     };
 
     const onScroll = () => {
+      if (!laserRef.current) return;
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      setScrollRatio(Math.min(1, Math.max(0, window.scrollY / max)));
+      const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+      laserRef.current.style.transform = `scaleX(${ratio})`;
     };
 
     window.addEventListener('mousemove', onMove, { passive: true });
     window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
     return () => {
+      cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('scroll', onScroll);
     };
@@ -30,24 +53,21 @@ export function CursorSpotlight() {
 
   return (
     <>
-      {/* Top Cinematic Scroll Laser */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2px] bg-white/5"
       >
         <div
+          ref={laserRef}
           className="h-full origin-left bg-gradient-to-r from-[#8b5cf6] via-[#e11d48] to-[#f59e0b] shadow-[0_0_12px_#e11d48]"
-          style={{ transform: `scaleX(${scrollRatio})` }}
+          style={{ transform: 'scaleX(0)' }}
         />
       </div>
 
-      {/* Subtle Cursor Ambient Glow */}
       <div
+        ref={spotRef}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-10 hidden transition-opacity duration-300 md:block"
-        style={{
-          background: `radial-gradient(520px circle at ${pos.x}px ${pos.y}px, rgba(139, 92, 246, 0.09), transparent 65%)`,
-        }}
+        className="pointer-events-none fixed inset-0 z-10 hidden md:block"
       />
     </>
   );

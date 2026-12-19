@@ -1,18 +1,37 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { UniverseSection } from './data/portfolioData';
 import { useBackgroundAudio } from './hooks/useBackgroundAudio';
-import { UniverseCanvas } from './components/UniverseCanvas';
 import { CursorSpotlight } from './components/CursorSpotlight';
 import { NetflixIntro } from './components/NetflixIntro';
 import { CinematicNav } from './components/CinematicNav';
 import { SpatialPanel3D } from './components/SpatialPanel3D';
 import { HeroSection } from './sections/HeroSection';
 import { ProfilesSection } from './sections/ProfilesSection';
-import { AboutSection } from './sections/AboutSection';
-import { SkillsUniverseSection } from './sections/SkillsUniverseSection';
-import { ProjectsShowcaseSection } from './sections/ProjectsShowcaseSection';
-import { JourneySection } from './sections/JourneySection';
-import { ContactFinaleSection } from './sections/ContactFinaleSection';
+
+const UniverseCanvas = lazy(() =>
+  import('./components/UniverseCanvas').then((m) => ({ default: m.UniverseCanvas }))
+);
+const AboutSection = lazy(() =>
+  import('./sections/AboutSection').then((m) => ({ default: m.AboutSection }))
+);
+const SkillsUniverseSection = lazy(() =>
+  import('./sections/SkillsUniverseSection').then((m) => ({
+    default: m.SkillsUniverseSection,
+  }))
+);
+const ProjectsShowcaseSection = lazy(() =>
+  import('./sections/ProjectsShowcaseSection').then((m) => ({
+    default: m.ProjectsShowcaseSection,
+  }))
+);
+const JourneySection = lazy(() =>
+  import('./sections/JourneySection').then((m) => ({ default: m.JourneySection }))
+);
+const ContactFinaleSection = lazy(() =>
+  import('./sections/ContactFinaleSection').then((m) => ({
+    default: m.ContactFinaleSection,
+  }))
+);
 
 const SECTION_IDS: UniverseSection[] = [
   'hero',
@@ -60,20 +79,31 @@ export function App() {
       { rootMargin: '-40% 0px -45% 0px', threshold: 0.05 }
     );
 
-    for (const id of SECTION_IDS) {
-      const node = document.getElementById(id);
-      if (node) observer.observe(node);
-    }
+    const observeAll = () => {
+      for (const id of SECTION_IDS) {
+        const node = document.getElementById(id);
+        if (node) observer.observe(node);
+      }
+    };
 
-    return () => observer.disconnect();
-  }, []);
+    observeAll();
+    const timer = window.setTimeout(observeAll, 600);
+
+    return () => {
+      window.clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, [introDone]);
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[#05030a] text-[#f3effa]">
       {!introDone && <NetflixIntro onEnter={() => setIntroDone(true)} />}
 
-      {/* Real-time Three.js 3D Particle & Neural Core Universe */}
-      <UniverseCanvas />
+      {/* Lazy-loaded Three.js 3D Particle & Neural Core Universe */}
+      <Suspense fallback={null}>
+        <UniverseCanvas />
+      </Suspense>
+
       <CursorSpotlight />
 
       {/* Evolving Scene Atmosphere Lighting */}
@@ -102,25 +132,27 @@ export function App() {
           <ProfilesSection onSelectProfile={handleJump} />
         </SpatialPanel3D>
 
-        <SpatialPanel3D tiltDirection="left">
-          <AboutSection />
-        </SpatialPanel3D>
+        <Suspense fallback={<div className="h-48" />}>
+          <SpatialPanel3D tiltDirection="left">
+            <AboutSection />
+          </SpatialPanel3D>
 
-        <SpatialPanel3D tiltDirection="right">
-          <SkillsUniverseSection />
-        </SpatialPanel3D>
+          <SpatialPanel3D tiltDirection="right">
+            <SkillsUniverseSection />
+          </SpatialPanel3D>
 
-        <SpatialPanel3D tiltDirection="left">
-          <ProjectsShowcaseSection />
-        </SpatialPanel3D>
+          <SpatialPanel3D tiltDirection="left">
+            <ProjectsShowcaseSection />
+          </SpatialPanel3D>
 
-        <SpatialPanel3D tiltDirection="right">
-          <JourneySection />
-        </SpatialPanel3D>
+          <SpatialPanel3D tiltDirection="right">
+            <JourneySection />
+          </SpatialPanel3D>
 
-        <SpatialPanel3D tiltDirection="center">
-          <ContactFinaleSection />
-        </SpatialPanel3D>
+          <SpatialPanel3D tiltDirection="center">
+            <ContactFinaleSection />
+          </SpatialPanel3D>
+        </Suspense>
       </main>
     </div>
   );
