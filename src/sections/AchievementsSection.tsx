@@ -31,28 +31,28 @@ const ACCENT_STYLES: Record<
   }
 > = {
   violet: {
-    border: 'border-violet-400/35 hover:border-violet-400/70',
-    glow: 'hover:shadow-[0_24px_70px_-20px_rgba(139,92,246,0.55)]',
-    badge: 'border-violet-400/35 bg-violet-500/15 text-violet-200',
-    text: 'text-violet-300',
+    border: 'border-[#1D2C46] hover:border-[#4D8DFF]',
+    glow: 'hover:shadow-[0_24px_70px_-20px_rgba(77,141,255,0.35)]',
+    badge: 'border-[#4D8DFF]/40 bg-[#4D8DFF]/15 text-[#8CCBFF]',
+    text: 'text-[#8CCBFF]',
   },
   cyan: {
-    border: 'border-sky-400/35 hover:border-sky-400/70',
-    glow: 'hover:shadow-[0_24px_70px_-20px_rgba(56,189,248,0.5)]',
-    badge: 'border-sky-400/35 bg-sky-500/15 text-sky-200',
-    text: 'text-sky-300',
+    border: 'border-[#1D2C46] hover:border-[#8CCBFF]',
+    glow: 'hover:shadow-[0_24px_70px_-20px_rgba(140,203,255,0.32)]',
+    badge: 'border-[#8CCBFF]/40 bg-[#101E35] text-[#8CCBFF]',
+    text: 'text-[#8CCBFF]',
   },
   crimson: {
-    border: 'border-rose-400/35 hover:border-rose-400/70',
-    glow: 'hover:shadow-[0_24px_70px_-20px_rgba(225,29,72,0.5)]',
-    badge: 'border-rose-400/35 bg-rose-500/15 text-rose-200',
-    text: 'text-rose-300',
+    border: 'border-[#1D2C46] hover:border-[#4D8DFF]',
+    glow: 'hover:shadow-[0_24px_70px_-20px_rgba(77,141,255,0.35)]',
+    badge: 'border-[#4D8DFF]/40 bg-[#4D8DFF]/15 text-[#F2F6FC]',
+    text: 'text-[#4D8DFF]',
   },
   gold: {
-    border: 'border-amber-400/35 hover:border-amber-400/70',
-    glow: 'hover:shadow-[0_24px_70px_-20px_rgba(245,158,11,0.45)]',
-    badge: 'border-amber-400/35 bg-amber-500/15 text-amber-200',
-    text: 'text-amber-300',
+    border: 'border-[#1D2C46] hover:border-[#8CCBFF]',
+    glow: 'hover:shadow-[0_24px_70px_-20px_rgba(140,203,255,0.3)]',
+    badge: 'border-[#8CCBFF]/40 bg-[#101E35] text-[#F2F6FC]',
+    text: 'text-[#8CCBFF]',
   },
 };
 
@@ -112,13 +112,13 @@ export function AchievementsSection() {
       id="achievements"
       className="relative overflow-hidden px-4 py-24 sm:px-8 lg:py-32"
     >
-      {/* Ambient purple & blue museum lighting */}
+      {/* Ambient midnight blue museum lighting */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            'radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.16), transparent 48%), radial-gradient(circle at 80% 70%, rgba(56, 189, 248, 0.14), transparent 52%)',
+            'radial-gradient(circle at 20% 20%, rgba(77, 141, 255, 0.14), transparent 48%), radial-gradient(circle at 80% 70%, rgba(140, 203, 255, 0.1), transparent 52%)',
         }}
       />
 
@@ -132,14 +132,14 @@ export function AchievementsSection() {
           className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
         >
           <div>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-3.5 py-1 font-mono text-xs uppercase tracking-[0.26em] text-violet-300">
-              <Sparkles className="h-3.5 w-3.5 text-sky-300" />
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#1D2C46] bg-[#0B1426] px-3.5 py-1 font-mono text-xs uppercase tracking-[0.26em] text-[#8CCBFF]">
+              <Sparkles className="h-3.5 w-3.5 text-[#4D8DFF]" />
               07 // Digital Achievement Museum
             </div>
-            <h2 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-[#F2F6FC] sm:text-5xl">
               MY ACHIEVEMENTS
             </h2>
-            <p className="mt-2 max-w-2xl text-base text-slate-300 sm:text-lg">
+            <p className="mt-2 max-w-2xl text-base text-[#9EACC3] sm:text-lg">
               Proof of Learning. Milestones of Growth.
             </p>
           </div>
@@ -150,7 +150,7 @@ export function AchievementsSection() {
               type="button"
               onClick={() => scrollRail('left')}
               aria-label="Scroll certificates left"
-              className="cinema-glass flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-slate-200 transition hover:border-violet-400/60 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+              className="cinema-glass flex h-11 w-11 items-center justify-center rounded-full border border-[#1D2C46] text-[#9EACC3] transition hover:border-[#4D8DFF] hover:text-[#F2F6FC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4D8DFF]"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -158,7 +158,7 @@ export function AchievementsSection() {
               type="button"
               onClick={() => scrollRail('right')}
               aria-label="Scroll certificates right"
-              className="cinema-glass flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-slate-200 transition hover:border-violet-400/60 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+              className="cinema-glass flex h-11 w-11 items-center justify-center rounded-full border border-[#1D2C46] text-[#9EACC3] transition hover:border-[#4D8DFF] hover:text-[#F2F6FC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4D8DFF]"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -185,18 +185,18 @@ export function AchievementsSection() {
                 aria-selected={isSelected}
                 type="button"
                 onClick={() => setSelectedCategory(category)}
-                className={`group relative inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-xs transition focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 sm:text-sm ${
+                className={`group relative inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-xs transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4D8DFF] sm:text-sm ${
                   isSelected
-                    ? 'border-violet-400/70 bg-gradient-to-r from-violet-600/35 to-sky-500/25 text-white shadow-[0_0_24px_rgba(139,92,246,0.35)]'
-                    : 'border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/25 hover:bg-white/[0.07] hover:text-white'
+                    ? 'border-[#4D8DFF] bg-gradient-to-r from-[#4D8DFF] to-[#2563EB] text-[#F2F6FC] shadow-[0_0_22px_rgba(77,141,255,0.35)]'
+                    : 'border-[#1D2C46] bg-[#0B1426] text-[#9EACC3] hover:border-[#4D8DFF]/60 hover:text-[#F2F6FC]'
                 }`}
               >
                 <span>{category}</span>
                 <span
                   className={`rounded-full px-1.5 py-0.5 text-[10px] ${
                     isSelected
-                      ? 'bg-white/20 text-white'
-                      : 'bg-white/10 text-slate-400 group-hover:text-slate-200'
+                      ? 'bg-[#060B18]/30 text-[#F2F6FC]'
+                      : 'bg-[#101E35] text-[#9EACC3] group-hover:text-[#F2F6FC]'
                   }`}
                 >
                   {count}
@@ -209,7 +209,7 @@ export function AchievementsSection() {
         {/* 3D Horizontal Gallery (Desktop) / Touch Grid (Mobile) */}
         <div
           ref={railRef}
-          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:flex lg:snap-x lg:snap-mandatory lg:gap-7 lg:overflow-x-auto lg:pb-6 lg:pt-2 [scrollbar-width:thin] [scrollbar-color:rgba(139,92,246,0.45)_transparent]"
+          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:flex lg:snap-x lg:snap-mandatory lg:gap-7 lg:overflow-x-auto lg:pb-6 lg:pt-2 [scrollbar-width:thin] [scrollbar-color:rgba(77,141,255,0.45)_transparent]"
         >
           <AnimatePresence mode="popLayout">
             {filteredCertificates.map((cert, index) => {
@@ -291,7 +291,7 @@ export function AchievementsSection() {
                         <button
                           type="button"
                           onClick={() => openModal(cert)}
-                          className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-violet-400/40 bg-violet-500/15 px-4 py-2.5 font-mono text-xs font-semibold text-white transition hover:border-violet-400 hover:bg-violet-500/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+                          className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#4D8DFF]/40 bg-[#4D8DFF]/15 px-4 py-2.5 font-mono text-xs font-semibold text-[#F2F6FC] transition hover:border-[#4D8DFF] hover:bg-[#4D8DFF]/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4D8DFF]"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           View Certificate
@@ -300,7 +300,7 @@ export function AchievementsSection() {
                           href={cert.pdfUrl}
                           download={cert.downloadName}
                           aria-label={`Download ${cert.issuer} certificate`}
-                          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-slate-200 transition hover:border-sky-400/60 hover:bg-sky-500/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#1D2C46] bg-[#0B1426] text-[#9EACC3] transition hover:border-[#8CCBFF] hover:bg-[#101E35] hover:text-[#F2F6FC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8CCBFF]"
                         >
                           <Download className="h-4 w-4" />
                         </a>
@@ -334,17 +334,17 @@ export function AchievementsSection() {
               exit={prefersReduced ? undefined : { opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
-              className="cinema-glass flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-violet-400/40 bg-[#080512] shadow-[0_0_80px_rgba(139,92,246,0.35)]"
+              className="cinema-glass flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#1D2C46] bg-[#0B1426] shadow-[0_0_80px_rgba(77,141,255,0.28)]"
             >
               {/* Modal Top Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3.5 sm:px-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1D2C46] px-4 py-3.5 sm:px-6">
                 <div className="min-w-0">
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-violet-300">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[#8CCBFF]">
                     {activeCert.issuer} • {activeCert.category}
                   </p>
                   <h3
                     id="certificate-modal-title"
-                    className="truncate font-display text-base font-bold text-white sm:text-lg"
+                    className="truncate font-display text-base font-bold text-[#F2F6FC] sm:text-lg"
                   >
                     {activeCert.title} — {activeCert.subtitle}
                   </h3>
@@ -358,11 +358,11 @@ export function AchievementsSection() {
                       setZoom((z) => Math.max(0.75, +(z - 0.25).toFixed(2)))
                     }
                     aria-label="Zoom out certificate"
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-slate-200 transition hover:border-violet-400/60 hover:text-white"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#1D2C46] bg-[#101E35] text-[#9EACC3] transition hover:border-[#4D8DFF] hover:text-[#F2F6FC]"
                   >
                     <ZoomOut className="h-4 w-4" />
                   </button>
-                  <span className="min-w-[3.2rem] text-center font-mono text-xs text-slate-300">
+                  <span className="min-w-[3.2rem] text-center font-mono text-xs text-[#9EACC3]">
                     {Math.round(zoom * 100)}%
                   </span>
                   <button
@@ -371,7 +371,7 @@ export function AchievementsSection() {
                       setZoom((z) => Math.min(2.25, +(z + 0.25).toFixed(2)))
                     }
                     aria-label="Zoom in certificate"
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-slate-200 transition hover:border-violet-400/60 hover:text-white"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#1D2C46] bg-[#101E35] text-[#9EACC3] transition hover:border-[#4D8DFF] hover:text-[#F2F6FC]"
                   >
                     <ZoomIn className="h-4 w-4" />
                   </button>
@@ -379,7 +379,7 @@ export function AchievementsSection() {
                     type="button"
                     onClick={() => setZoom(1)}
                     aria-label="Reset zoom"
-                    className="hidden h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-slate-200 transition hover:border-violet-400/60 hover:text-white sm:flex"
+                    className="hidden h-9 w-9 items-center justify-center rounded-lg border border-[#1D2C46] bg-[#101E35] text-[#9EACC3] transition hover:border-[#4D8DFF] hover:text-[#F2F6FC] sm:flex"
                   >
                     <RotateCcw className="h-4 w-4" />
                   </button>
@@ -387,7 +387,7 @@ export function AchievementsSection() {
                     type="button"
                     onClick={() => setActiveCert(null)}
                     aria-label="Close certificate preview"
-                    className="ml-1 flex h-9 w-9 items-center justify-center rounded-lg border border-rose-400/30 bg-rose-500/15 text-rose-200 transition hover:border-rose-400 hover:bg-rose-500/30 hover:text-white"
+                    className="ml-1 flex h-9 w-9 items-center justify-center rounded-lg border border-[#1D2C46] bg-[#101E35] text-[#8CCBFF] transition hover:border-[#4D8DFF] hover:bg-[#4D8DFF]/25 hover:text-[#F2F6FC]"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -395,7 +395,7 @@ export function AchievementsSection() {
               </div>
 
               {/* Certificate Viewport (preserves original aspect ratio) */}
-              <div className="relative flex-1 overflow-auto bg-[#040208] p-3 sm:p-6">
+              <div className="relative flex-1 overflow-auto bg-[#060B18] p-3 sm:p-6">
                 <div
                   className="mx-auto aspect-[1.414/1] w-full max-w-4xl origin-top transition-transform duration-200"
                   style={{
@@ -434,7 +434,7 @@ export function AchievementsSection() {
                     href={activeCert.pdfUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2 font-mono text-xs text-slate-100 transition hover:border-violet-400/60 hover:bg-white/10"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#1D2C46] bg-[#101E35] px-4 py-2 font-mono text-xs text-[#F2F6FC] transition hover:border-[#4D8DFF]"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
                     Open Full Certificate
@@ -442,7 +442,7 @@ export function AchievementsSection() {
                   <a
                     href={activeCert.pdfUrl}
                     download={activeCert.downloadName}
-                    className="inline-flex items-center gap-2 rounded-xl border border-violet-400/50 bg-gradient-to-r from-violet-600/80 to-sky-500/80 px-4 py-2 font-mono text-xs font-semibold text-white shadow-[0_0_24px_rgba(139,92,246,0.35)] transition hover:brightness-110"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#8CCBFF]/40 bg-gradient-to-r from-[#4D8DFF] to-[#2563EB] px-4 py-2 font-mono text-xs font-semibold text-[#F2F6FC] shadow-[0_0_24px_rgba(77,141,255,0.35)] transition hover:brightness-110"
                   >
                     <Download className="h-3.5 w-3.5" />
                     Download Certificate

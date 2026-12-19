@@ -49,14 +49,14 @@ const SECTION_IDS: UniverseSection[] = [
 ];
 
 const SCENE_ATMOSPHERE: Record<UniverseSection, string> = {
-  hero: 'radial-gradient(circle at 50% 25%, rgba(139, 92, 246, 0.22), transparent 60%)',
-  profiles: 'radial-gradient(circle at 50% 45%, rgba(225, 29, 72, 0.18), transparent 60%)',
-  about: 'radial-gradient(circle at 25% 50%, rgba(168, 85, 247, 0.2), transparent 60%)',
-  skills: 'radial-gradient(circle at 75% 45%, rgba(56, 189, 248, 0.14), transparent 60%)',
-  projects: 'radial-gradient(circle at 40% 50%, rgba(225, 29, 72, 0.2), transparent 60%)',
-  journey: 'radial-gradient(circle at 60% 50%, rgba(245, 158, 11, 0.14), transparent 60%)',
-  achievements: 'radial-gradient(circle at 50% 45%, rgba(139, 92, 246, 0.2), transparent 60%)',
-  contact: 'radial-gradient(circle at 50% 70%, rgba(124, 58, 237, 0.16), transparent 65%)',
+  hero: 'radial-gradient(circle at 50% 25%, rgba(77, 141, 255, 0.16), transparent 60%)',
+  profiles: 'radial-gradient(circle at 50% 45%, rgba(140, 203, 255, 0.12), transparent 60%)',
+  about: 'radial-gradient(circle at 25% 50%, rgba(77, 141, 255, 0.14), transparent 60%)',
+  skills: 'radial-gradient(circle at 75% 45%, rgba(140, 203, 255, 0.14), transparent 60%)',
+  projects: 'radial-gradient(circle at 40% 50%, rgba(77, 141, 255, 0.15), transparent 60%)',
+  journey: 'radial-gradient(circle at 60% 50%, rgba(140, 203, 255, 0.12), transparent 60%)',
+  achievements: 'radial-gradient(circle at 50% 45%, rgba(77, 141, 255, 0.16), transparent 60%)',
+  contact: 'radial-gradient(circle at 50% 70%, rgba(16, 30, 53, 0.45), transparent 65%)',
 };
 
 export function App() {
@@ -100,7 +100,7 @@ export function App() {
   }, [introDone]);
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#05030a] text-[#f3effa]">
+    <div className="relative min-h-screen overflow-x-hidden bg-[#060B18] text-[#F2F6FC]">
       {!introDone && <NetflixIntro onEnter={() => setIntroDone(true)} />}
 
       {/* Lazy-loaded Three.js 3D Particle & Neural Core Universe */}

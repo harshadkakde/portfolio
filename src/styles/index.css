@@ -1,35 +1,49 @@
 @import "tailwindcss";
 
-@theme {
-  --font-display: "Syne", "Google Sans", system-ui, sans-serif;
-  --font-sans: "Google Sans", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+:root {
+  --bg-main: #060B18;
+  --bg-secondary: #0B1426;
+  --bg-section: #101E35;
+  --accent-primary: #4D8DFF;
+  --accent-secondary: #8CCBFF;
+  --text-main: #F2F6FC;
+  --text-secondary: #9EACC3;
+  --border-midnight: #1D2C46;
+}
 
-  --color-obsidian: #05030a;
-  --color-midnight: #11081f;
-  --color-violet-neon: #8b5cf6;
-  --color-violet-glow: #a855f7;
-  --color-crimson: #e11d48;
-  --color-crimson-bright: #f43f5e;
-  --color-gold: #f59e0b;
+@theme {
+  --font-display: "Google Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Google Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Google Sans", "JetBrains Mono", system-ui, sans-serif;
+
+  --color-obsidian: #060B18;
+  --color-midnight: #0B1426;
+  --color-section: #101E35;
+  --color-accent-primary: #4D8DFF;
+  --color-accent-secondary: #8CCBFF;
+  --color-text-main: #F2F6FC;
+  --color-text-secondary: #9EACC3;
+  --color-border-midnight: #1D2C46;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #05030a;
-    color: #f3effa;
+    background-color: var(--bg-main);
+    color: var(--text-main);
     font-family: var(--font-sans);
     overflow-x: hidden;
   }
 
   body {
     overflow-x: hidden;
+    font-family: var(--font-sans);
     background:
-      radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.14), transparent 45%),
-      radial-gradient(circle at 85% 25%, rgba(225, 29, 72, 0.12), transparent 45%),
-      radial-gradient(circle at 50% 85%, rgba(245, 158, 11, 0.06), transparent 50%),
-      #05030a;
+      radial-gradient(circle at 18% 12%, rgba(77, 141, 255, 0.12), transparent 45%),
+      radial-gradient(circle at 82% 24%, rgba(140, 203, 255, 0.08), transparent 45%),
+      radial-gradient(circle at 50% 85%, rgba(16, 30, 53, 0.55), transparent 55%),
+      var(--bg-main);
+    color: var(--text-main);
     min-height: 100vh;
   }
 
@@ -38,15 +52,20 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #07040d;
+    background: #060B18;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1D2C46;
+    border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, #a855f7, #f43f5e);
+    background: linear-gradient(180deg, #4D8DFF, #8CCBFF);
   }
 
   :focus-visible {
-    outline: 2px solid #f59e0b;
+    outline: 2px solid #8CCBFF;
     outline-offset: 3px;
   }
 }
@@ -58,21 +77,21 @@
 .cinema-glass {
   background: linear-gradient(
     145deg,
-    rgba(22, 12, 40, 0.72) 0%,
-    rgba(10, 6, 18, 0.86) 100%
+    rgba(16, 30, 53, 0.78) 0%,
+    rgba(11, 20, 38, 0.9) 100%
   );
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(168, 85, 247, 0.22);
+  border: 1px solid #1D2C46;
   box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    0 24px 60px rgba(3, 7, 18, 0.72),
+    inset 0 1px 0 rgba(140, 203, 255, 0.09);
 }
 
 .cinema-title-glow {
   text-shadow:
-    0 0 32px rgba(139, 92, 246, 0.45),
-    0 0 64px rgba(225, 29, 72, 0.25);
+    0 0 28px rgba(77, 141, 255, 0.32),
+    0 0 56px rgba(140, 203, 255, 0.16);
 }
 
 .preserve-3d {
@@ -81,7 +100,7 @@
 
 /* Subtle cinematic film grain */
 .film-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
   pointer-events: none;
 }
 

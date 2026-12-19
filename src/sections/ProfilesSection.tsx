@@ -11,18 +11,18 @@ interface ProfilesSectionProps {
 function ProfileArtwork({ id }: { id: ProfileCardItem['id'] }) {
   if (id === 'aiml') {
     return (
-      <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#2e0b22] via-[#1c0a2e] to-[#090412]">
+      <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-xl border border-[#1D2C46] bg-gradient-to-br from-[#101E35] via-[#0B1426] to-[#060B18]">
         <motion.div
           animate={{ rotate: 360 }}
           transition={{ duration: 24, repeat: Infinity, ease: 'linear' }}
-          className="absolute h-28 w-28 rounded-full border border-dashed border-[#f43f5e]/45"
+          className="absolute h-28 w-28 rounded-full border border-dashed border-[#4D8DFF]/50"
         />
         <motion.div
-          animate={{ scale: [1, 1.12, 1] }}
+          animate={{ scale: [1, 1.1, 1] }}
           transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
-          className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#e11d48] to-[#8b5cf6] shadow-[0_0_30px_rgba(225,29,72,0.5)]"
+          className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#4D8DFF] to-[#2563EB] shadow-[0_0_28px_rgba(77,141,255,0.4)]"
         >
-          <BrainCircuit className="h-8 w-8 text-white" />
+          <BrainCircuit className="h-8 w-8 text-[#F2F6FC]" />
         </motion.div>
       </div>
     );
@@ -30,26 +30,26 @@ function ProfileArtwork({ id }: { id: ProfileCardItem['id'] }) {
 
   if (id === 'software') {
     return (
-      <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#140e36] via-[#100926] to-[#070412]">
+      <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-xl border border-[#1D2C46] bg-gradient-to-br from-[#101E35] via-[#0B1426] to-[#060B18]">
         <motion.div
           animate={{ y: [-4, 4, -4] }}
           transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-          className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#8b5cf6] to-[#3b82f6] shadow-[0_0_30px_rgba(139,92,246,0.5)]"
+          className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#8CCBFF] to-[#4D8DFF] shadow-[0_0_28px_rgba(140,203,255,0.35)]"
         >
-          <Code2 className="h-8 w-8 text-white" />
+          <Code2 className="h-8 w-8 text-[#060B18]" />
         </motion.div>
       </div>
     );
   }
 
   return (
-    <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#2a1507] via-[#220a1f] to-[#090412]">
+    <div className="relative flex h-36 items-center justify-center overflow-hidden rounded-xl border border-[#1D2C46] bg-gradient-to-br from-[#101E35] via-[#0B1426] to-[#060B18]">
       <motion.div
         animate={{ rotate: [0, 8, -8, 0] }}
         transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-        className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#f59e0b] to-[#e11d48] shadow-[0_0_30px_rgba(245,158,11,0.45)]"
+        className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#8CCBFF] shadow-[0_0_28px_rgba(77,141,255,0.38)]"
       >
-        <Sparkles className="h-8 w-8 text-white" />
+        <Sparkles className="h-8 w-8 text-[#F2F6FC]" />
       </motion.div>
     </div>
   );
@@ -79,13 +79,13 @@ export function ProfilesSection({ onSelectProfile }: ProfilesSectionProps) {
         transition={{ duration: 0.55 }}
         className="mb-12 text-center"
       >
-        <span className="font-mono text-xs tracking-[0.25em] text-[#f43f5e] uppercase">
+        <span className="font-mono text-xs tracking-[0.25em] text-[#4D8DFF] uppercase">
           02 // NETFLIX-INSPIRED PROFILES
         </span>
-        <h2 className="font-display mt-2 text-3xl font-bold text-white sm:text-5xl">
+        <h2 className="font-display mt-2 text-3xl font-bold text-[#F2F6FC] sm:text-5xl">
           Choose Your Experience
         </h2>
-        <p className="mx-auto mt-3 max-w-xl text-sm text-[#c4b5fd]/80 sm:text-base">
+        <p className="mx-auto mt-3 max-w-xl text-sm text-[#9EACC3] sm:text-base">
           Select a profile to zoom directly into that dimension of my developer universe.
         </p>
       </motion.div>
@@ -103,7 +103,7 @@ export function ProfilesSection({ onSelectProfile }: ProfilesSectionProps) {
               transition={{ delay: idx * 0.08, duration: 0.35 }}
             >
               <Tilt3DCard intensity={12}>
-                <div className="group relative h-full rounded-2xl p-[1px] transition-all duration-300 hover:bg-gradient-to-br hover:from-[#e11d48] hover:via-[#8b5cf6] hover:to-[#f59e0b]">
+                <div className="group relative h-full rounded-2xl p-[1px] transition-all duration-300 hover:bg-gradient-to-br hover:from-[#4D8DFF] hover:to-[#8CCBFF]">
                   <button
                     type="button"
                     onClick={() => handleCardClick(item)}
@@ -113,24 +113,24 @@ export function ProfilesSection({ onSelectProfile }: ProfilesSectionProps) {
                       <ProfileArtwork id={item.id} />
 
                       <div className="mt-5 flex items-center justify-between">
-                        <span className="font-mono text-[11px] tracking-[0.2em] text-[#f59e0b]">
+                        <span className="font-mono text-[11px] tracking-[0.2em] text-[#8CCBFF]">
                           {item.badge}
                         </span>
-                        <ArrowUpRight className="h-4 w-4 text-[#a855f7] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+                        <ArrowUpRight className="h-4 w-4 text-[#4D8DFF] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F2F6FC]" />
                       </div>
 
-                      <h3 className="font-display mt-2 text-xl font-bold text-white group-hover:text-[#f43f5e] sm:text-2xl">
+                      <h3 className="font-display mt-2 text-xl font-bold text-[#F2F6FC] group-hover:text-[#8CCBFF] sm:text-2xl">
                         {item.title}
                       </h3>
-                      <p className="mt-1 font-mono text-xs text-[#c4b5fd]">
+                      <p className="mt-1 font-mono text-xs text-[#8CCBFF]/90">
                         {item.tagline}
                       </p>
-                      <p className="mt-3 text-sm leading-relaxed text-[#d4cde8]/85">
+                      <p className="mt-3 text-sm leading-relaxed text-[#9EACC3]">
                         {item.description}
                       </p>
                     </div>
 
-                    <div className="mt-6 flex items-center gap-2 border-t border-white/10 pt-3 font-mono text-xs text-[#f43f5e]">
+                    <div className="mt-6 flex items-center gap-2 border-t border-[#1D2C46] pt-3 font-mono text-xs text-[#4D8DFF] group-hover:text-[#8CCBFF]">
                       <span>ENTER PROFILE</span>
                       <span className="transition-transform group-hover:translate-x-1">→</span>
                     </div>

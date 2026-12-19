@@ -34,7 +34,7 @@ export function HeroSection({ onEnterUniverse }: HeroSectionProps) {
               delay: tok.delay,
             }}
             style={{ left: tok.x, top: tok.y }}
-            className="absolute hidden rounded-full border border-[#8b5cf6]/30 bg-[#120824]/70 px-3 py-1 font-mono text-[11px] text-[#c4b5fd] backdrop-blur-sm md:inline-block"
+            className="absolute hidden rounded-full border border-[#1D2C46] bg-[#0B1426]/85 px-3 py-1 font-mono text-[11px] text-[#8CCBFF] backdrop-blur-sm md:inline-block"
           >
             {tok.label}
           </motion.span>
@@ -44,7 +44,7 @@ export function HeroSection({ onEnterUniverse }: HeroSectionProps) {
       {/* Subtle Ambient Spotlight */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-[#8b5cf6]/28 via-[#e11d48]/22 to-[#f59e0b]/10 blur-[120px] sm:h-[660px] sm:w-[660px]"
+        className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-[#4D8DFF]/20 via-[#8CCBFF]/12 to-[#101E35]/20 blur-[120px] sm:h-[660px] sm:w-[660px]"
       />
 
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
@@ -54,9 +54,9 @@ export function HeroSection({ onEnterUniverse }: HeroSectionProps) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55 }}
-            className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#8b5cf6]/45 bg-[#140a26]/80 px-4 py-1.5 font-mono text-xs tracking-[0.2em] text-[#ddd6fe] uppercase shadow-[0_0_24px_rgba(139,92,246,0.28)]"
+            className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#1D2C46] bg-[#0B1426]/90 px-4 py-1.5 font-mono text-xs tracking-[0.2em] text-[#8CCBFF] uppercase shadow-[0_0_24px_rgba(77,141,255,0.2)]"
           >
-            <Terminal className="h-3.5 w-3.5 text-[#f43f5e]" />
+            <Terminal className="h-3.5 w-3.5 text-[#4D8DFF]" />
             {PROFILE.role}
           </motion.div>
 
@@ -78,9 +78,9 @@ export function HeroSection({ onEnterUniverse }: HeroSectionProps) {
                 y: { duration: 6, repeat: Infinity, ease: 'easeInOut' },
                 rotateY: { duration: 8, repeat: Infinity, ease: 'easeInOut' },
               }}
-              className="cinema-title-glow font-display text-5xl leading-[0.94] font-extrabold tracking-tight text-white uppercase sm:text-7xl xl:text-8xl"
+              className="cinema-title-glow font-display text-5xl leading-[0.96] font-bold tracking-tight text-[#F2F6FC] uppercase sm:text-7xl xl:text-8xl"
             >
-              <span className="bg-gradient-to-r from-white via-[#e9d5ff] to-[#fda4af] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#F2F6FC] via-[#8CCBFF] to-[#4D8DFF] bg-clip-text text-transparent">
                 {PROFILE.upperName}
               </span>
             </motion.h1>
@@ -91,10 +91,10 @@ export function HeroSection({ onEnterUniverse }: HeroSectionProps) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.65 }}
-            className="mt-6 font-display text-2xl leading-tight font-bold tracking-wide text-white uppercase sm:text-4xl"
+            className="mt-6 font-display text-2xl leading-tight font-bold tracking-wide text-[#F2F6FC] uppercase sm:text-4xl"
           >
             I DON&apos;T JUST WRITE CODE.{' '}
-            <span className="bg-gradient-to-r from-[#f43f5e] via-[#a855f7] to-[#f59e0b] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#4D8DFF] to-[#8CCBFF] bg-clip-text text-transparent">
               I BUILD INTELLIGENCE.
             </span>
           </motion.h2>
@@ -104,7 +104,7 @@ export function HeroSection({ onEnterUniverse }: HeroSectionProps) {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35, duration: 0.6 }}
-            className="mt-4 max-w-2xl text-sm leading-relaxed text-[#d4cde8]/90 sm:text-base lg:mx-0"
+            className="mt-4 max-w-2xl text-sm leading-relaxed text-[#9EACC3] sm:text-base lg:mx-0"
           >
             Exploring Artificial Intelligence, Machine Learning, and the Future of Technology.
           </motion.p>
@@ -119,7 +119,7 @@ export function HeroSection({ onEnterUniverse }: HeroSectionProps) {
             <button
               type="button"
               onClick={() => onEnterUniverse('projects')}
-              className="group inline-flex items-center gap-2.5 rounded-full border border-[#f43f5e]/60 bg-gradient-to-r from-[#e11d48] via-[#be123c] to-[#7c3aed] px-7 py-3.5 font-mono text-xs font-bold tracking-wider text-white uppercase shadow-[0_0_32px_rgba(225,29,72,0.45)] transition duration-300 hover:scale-[1.03] hover:shadow-[0_0_46px_rgba(139,92,246,0.65)]"
+              className="group inline-flex items-center gap-2.5 rounded-full border border-[#8CCBFF]/40 bg-gradient-to-r from-[#4D8DFF] to-[#2563EB] px-7 py-3.5 font-mono text-xs font-semibold tracking-wider text-[#F2F6FC] uppercase shadow-[0_0_28px_rgba(77,141,255,0.4)] transition duration-300 hover:scale-[1.03] hover:shadow-[0_0_40px_rgba(140,203,255,0.55)]"
             >
               <span>EXPLORE MY PROJECTS</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -128,9 +128,9 @@ export function HeroSection({ onEnterUniverse }: HeroSectionProps) {
             <button
               type="button"
               onClick={() => onEnterUniverse('contact')}
-              className="inline-flex items-center gap-2.5 rounded-full border border-[#8b5cf6]/50 bg-[#140a26]/80 px-7 py-3.5 font-mono text-xs font-bold tracking-wider text-[#e9d5ff] uppercase backdrop-blur-md transition duration-300 hover:border-[#f59e0b] hover:text-white"
+              className="inline-flex items-center gap-2.5 rounded-full border border-[#1D2C46] bg-[#0B1426]/90 px-7 py-3.5 font-mono text-xs font-semibold tracking-wider text-[#F2F6FC] uppercase backdrop-blur-md transition duration-300 hover:border-[#4D8DFF] hover:bg-[#101E35]"
             >
-              <Mail className="h-4 w-4 text-[#f59e0b]" />
+              <Mail className="h-4 w-4 text-[#8CCBFF]" />
               <span>CONNECT WITH ME</span>
             </button>
           </motion.div>
@@ -149,20 +149,20 @@ export function HeroSection({ onEnterUniverse }: HeroSectionProps) {
               transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
               className="relative"
             >
-              {/* Purple & Crimson Neon Rim Aura */}
+              {/* Midnight Blue Rim Aura */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -inset-3 -z-10 rounded-3xl bg-gradient-to-tr from-[#8b5cf6]/55 via-[#a855f7]/30 to-[#e11d48]/45 opacity-85 blur-2xl"
+                className="pointer-events-none absolute -inset-3 -z-10 rounded-3xl bg-gradient-to-tr from-[#4D8DFF]/40 via-[#101E35]/40 to-[#8CCBFF]/30 opacity-85 blur-2xl"
               />
 
-              <div className="cinema-glass relative overflow-hidden rounded-3xl border border-[#a855f7]/45 p-3 shadow-[0_0_55px_rgba(139,92,246,0.35)]">
+              <div className="cinema-glass relative overflow-hidden rounded-3xl border border-[#1D2C46] p-3 shadow-[0_0_55px_rgba(77,141,255,0.22)]">
                 {/* Holographic HUD Header */}
-                <div className="mb-2 flex items-center justify-between px-2 font-mono text-[10px] tracking-[0.2em] text-[#c4b5fd]">
+                <div className="mb-2 flex items-center justify-between px-2 font-mono text-[10px] tracking-[0.2em] text-[#9EACC3]">
                   <span>HOLO-ID // BHOPAL.IN</span>
-                  <span className="text-[#f59e0b]">ONLINE</span>
+                  <span className="text-[#8CCBFF]">ONLINE</span>
                 </div>
 
-                <div className="relative overflow-hidden rounded-2xl bg-[#090512]">
+                <div className="relative overflow-hidden rounded-2xl bg-[#060B18]">
                   <img
                     src={PROFILE.photo}
                     alt="Harshad Kakde formal suit portrait"
@@ -172,23 +172,23 @@ export function HeroSection({ onEnterUniverse }: HeroSectionProps) {
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05030a]/90 via-transparent to-[#8b5cf6]/10"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060B18]/90 via-transparent to-[#4D8DFF]/10"
                   />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-[#c084fc]/35"
+                    className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset ring-[#8CCBFF]/25"
                   />
 
                   <div className="absolute right-4 bottom-4 left-4 flex items-center justify-between">
                     <div>
-                      <span className="block font-mono text-[10px] tracking-[0.22em] text-[#f59e0b] uppercase">
+                      <span className="block font-mono text-[10px] tracking-[0.22em] text-[#8CCBFF] uppercase">
                         AI / ML ENGINEER IN PROGRESS
                       </span>
-                      <span className="font-display text-lg font-bold text-white">
+                      <span className="font-display text-lg font-bold text-[#F2F6FC]">
                         {PROFILE.name}
                       </span>
                     </div>
-                    <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#a855f7] shadow-[0_0_12px_#a855f7]" />
+                    <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#4D8DFF] shadow-[0_0_12px_#4D8DFF]" />
                   </div>
                 </div>
               </div>

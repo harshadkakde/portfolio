@@ -26,7 +26,7 @@ export function CursorSpotlight() {
         needsSpotUpdate = true;
         rafId = requestAnimationFrame(() => {
           if (spotRef.current) {
-            spotRef.current.style.background = `radial-gradient(520px circle at ${pendingX}px ${pendingY}px, rgba(139, 92, 246, 0.09), transparent 65%)`;
+            spotRef.current.style.background = `radial-gradient(520px circle at ${pendingX}px ${pendingY}px, rgba(77, 141, 255, 0.09), transparent 65%)`;
           }
           needsSpotUpdate = false;
         });
@@ -59,7 +59,7 @@ export function CursorSpotlight() {
       >
         <div
           ref={laserRef}
-          className="h-full origin-left bg-gradient-to-r from-[#8b5cf6] via-[#e11d48] to-[#f59e0b] shadow-[0_0_12px_#e11d48]"
+          className="h-full origin-left bg-gradient-to-r from-[#4D8DFF] to-[#8CCBFF] shadow-[0_0_12px_rgba(77,141,255,0.65)]"
           style={{ transform: 'scaleX(0)' }}
         />
       </div>

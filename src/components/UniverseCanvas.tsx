@@ -8,14 +8,14 @@ interface UniverseCanvasProps {
 }
 
 const SECTION_COLORS: Record<UniverseSection, { primary: number; secondary: number }> = {
-  hero: { primary: 0x8b5cf6, secondary: 0xe11d48 },
-  profiles: { primary: 0xe11d48, secondary: 0x8b5cf6 },
-  about: { primary: 0xa855f7, secondary: 0xf59e0b },
-  skills: { primary: 0x38bdf8, secondary: 0x8b5cf6 },
-  projects: { primary: 0xe11d48, secondary: 0xf59e0b },
-  journey: { primary: 0xf59e0b, secondary: 0x8b5cf6 },
-  achievements: { primary: 0x8b5cf6, secondary: 0x38bdf8 },
-  contact: { primary: 0x7c3aed, secondary: 0xe11d48 },
+  hero: { primary: 0x4d8dff, secondary: 0x8ccbff },
+  profiles: { primary: 0x8ccbff, secondary: 0x4d8dff },
+  about: { primary: 0x4d8dff, secondary: 0x2563eb },
+  skills: { primary: 0x8ccbff, secondary: 0x4d8dff },
+  projects: { primary: 0x4d8dff, secondary: 0x38bdf8 },
+  journey: { primary: 0x8ccbff, secondary: 0x1d4ed8 },
+  achievements: { primary: 0x4d8dff, secondary: 0x8ccbff },
+  contact: { primary: 0x2563eb, secondary: 0x8ccbff },
 };
 
 /**
@@ -49,7 +49,7 @@ export function UniverseCanvas({
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x05030a, 0.04);
+    scene.fog = new THREE.FogExp2(0x060b18, 0.042);
 
     const camera = new THREE.PerspectiveCamera(
       55,
@@ -66,7 +66,7 @@ export function UniverseCanvas({
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.35 : 1.75));
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setClearColor(0x05030a, 0);
+    renderer.setClearColor(0x060b18, 0);
     container.appendChild(renderer.domElement);
 
     // 1. Atmospheric 3D Particle Starfield
@@ -75,11 +75,11 @@ export function UniverseCanvas({
     const colors = new Float32Array(particleCount * 3);
 
     const palette = [
-      new THREE.Color('#8b5cf6'),
-      new THREE.Color('#e11d48'),
-      new THREE.Color('#f59e0b'),
-      new THREE.Color('#38bdf8'),
-      new THREE.Color('#c4b5fd'),
+      new THREE.Color('#4D8DFF'),
+      new THREE.Color('#8CCBFF'),
+      new THREE.Color('#1D4ED8'),
+      new THREE.Color('#60A5FA'),
+      new THREE.Color('#DCEBFF'),
     ];
 
     for (let i = 0; i < particleCount; i++) {
@@ -117,20 +117,20 @@ export function UniverseCanvas({
 
     const outerGeo = new THREE.IcosahedronGeometry(2.6, 1);
     const outerMat = new THREE.MeshStandardMaterial({
-      color: 0x8b5cf6,
-      emissive: 0x3b0764,
+      color: 0x4d8dff,
+      emissive: 0x101e35,
       emissiveIntensity: 0.7,
       wireframe: true,
       transparent: true,
-      opacity: 0.34,
+      opacity: 0.36,
     });
     const outerMesh = new THREE.Mesh(outerGeo, outerMat);
     coreGroup.add(outerMesh);
 
     const innerGeo = new THREE.OctahedronGeometry(1.35, 0);
     const innerMat = new THREE.MeshStandardMaterial({
-      color: 0xe11d48,
-      emissive: 0x9f1239,
+      color: 0x8ccbff,
+      emissive: 0x1e3a8a,
       emissiveIntensity: 0.6,
       roughness: 0.25,
       metalness: 0.85,
@@ -140,7 +140,7 @@ export function UniverseCanvas({
 
     const ringGeo = new THREE.TorusGeometry(3.5, 0.02, 16, 100);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: 0xf59e0b,
+      color: 0x8ccbff,
       transparent: true,
       opacity: 0.28,
     });
@@ -152,7 +152,7 @@ export function UniverseCanvas({
     const tunnelRings: THREE.Mesh[] = [];
     const tunnelGeo = new THREE.TorusGeometry(7.5, 0.015, 8, 96);
     const tunnelMat = new THREE.MeshBasicMaterial({
-      color: 0x8b5cf6,
+      color: 0x4d8dff,
       transparent: true,
       opacity: 0.14,
     });
@@ -165,19 +165,19 @@ export function UniverseCanvas({
     }
 
     // 4. Mouse-Responsive & Section-Reactive Cinematic Lighting
-    const ambient = new THREE.AmbientLight(0x2e1065, 1.25);
+    const ambient = new THREE.AmbientLight(0x101e35, 1.35);
     scene.add(ambient);
 
-    const primaryLight = new THREE.PointLight(0x8b5cf6, 20, 34);
+    const primaryLight = new THREE.PointLight(0x4d8dff, 20, 34);
     primaryLight.position.set(-5, 4, 6);
     scene.add(primaryLight);
 
-    const secondaryLight = new THREE.PointLight(0xe11d48, 18, 34);
+    const secondaryLight = new THREE.PointLight(0x8ccbff, 16, 34);
     secondaryLight.position.set(5, -3, 5);
     scene.add(secondaryLight);
 
-    const targetPrimaryColor = new THREE.Color(0x8b5cf6);
-    const targetSecondaryColor = new THREE.Color(0xe11d48);
+    const targetPrimaryColor = new THREE.Color(0x4d8dff);
+    const targetSecondaryColor = new THREE.Color(0x8ccbff);
 
     let mouseX = 0;
     let mouseY = 0;

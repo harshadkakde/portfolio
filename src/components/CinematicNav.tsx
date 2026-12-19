@@ -30,10 +30,10 @@ export function CinematicNav({ activeSection, onJump }: CinematicNavProps) {
           onClick={() => onJump('hero')}
           className="flex items-center gap-2.5 text-left focus:outline-none"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#e11d48] to-[#8b5cf6] font-display text-xs font-extrabold tracking-wider text-white shadow-[0_0_16px_rgba(225,29,72,0.5)]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#4D8DFF] to-[#8CCBFF] font-display text-xs font-bold tracking-wider text-[#060B18] shadow-[0_0_18px_rgba(77,141,255,0.45)]">
             HK
           </span>
-          <span className="hidden font-display text-sm font-bold tracking-wider text-white sm:inline">
+          <span className="hidden font-display text-sm font-bold tracking-wider text-[#F2F6FC] sm:inline">
             {PROFILE.upperName}
           </span>
         </button>
@@ -49,8 +49,8 @@ export function CinematicNav({ activeSection, onJump }: CinematicNavProps) {
                 onClick={() => onJump(chapter.id)}
                 className={`rounded-full px-3 py-1.5 font-mono text-xs transition ${
                   isActive
-                    ? 'bg-gradient-to-r from-[#e11d48]/90 to-[#8b5cf6]/90 font-semibold text-white shadow-[0_0_16px_rgba(139,92,246,0.45)]'
-                    : 'text-[#b7add0] hover:bg-white/5 hover:text-white'
+                    ? 'bg-gradient-to-r from-[#4D8DFF] to-[#2563EB] font-semibold text-[#F2F6FC] shadow-[0_0_18px_rgba(77,141,255,0.4)]'
+                    : 'text-[#9EACC3] hover:bg-[#101E35] hover:text-[#F2F6FC]'
                 }`}
               >
                 {chapter.label}
@@ -66,7 +66,7 @@ export function CinematicNav({ activeSection, onJump }: CinematicNavProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle chapters menu"
             aria-expanded={mobileOpen}
-            className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 p-2 text-white"
+            className="inline-flex items-center justify-center rounded-full border border-[#1D2C46] bg-[#0B1426] p-2 text-[#F2F6FC]"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -89,8 +89,8 @@ export function CinematicNav({ activeSection, onJump }: CinematicNavProps) {
                   }}
                   className={`rounded-xl px-3 py-2 text-left font-mono text-xs transition ${
                     isActive
-                      ? 'bg-gradient-to-r from-[#e11d48] to-[#8b5cf6] font-semibold text-white'
-                      : 'bg-white/5 text-[#c8bfe0] hover:bg-white/10'
+                      ? 'bg-gradient-to-r from-[#4D8DFF] to-[#2563EB] font-semibold text-[#F2F6FC]'
+                      : 'bg-[#0B1426] text-[#9EACC3] hover:bg-[#101E35] hover:text-[#F2F6FC]'
                   }`}
                 >
                   {chapter.label}

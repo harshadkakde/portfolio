@@ -23,7 +23,7 @@ const BRAIN_NODES: BrainNode[] = [
     x: 50,
     y: 44,
     connections: ['ml', 'python', 'web'],
-    accent: '#e11d48',
+    accent: '#4D8DFF',
   },
   {
     id: 'ml',
@@ -34,7 +34,7 @@ const BRAIN_NODES: BrainNode[] = [
     x: 24,
     y: 26,
     connections: ['ai', 'python'],
-    accent: '#a855f7',
+    accent: '#8CCBFF',
   },
   {
     id: 'python',
@@ -45,7 +45,7 @@ const BRAIN_NODES: BrainNode[] = [
     x: 76,
     y: 24,
     connections: ['ai', 'ml', 'cpp', 'git'],
-    accent: '#8b5cf6',
+    accent: '#4D8DFF',
   },
   {
     id: 'cpp',
@@ -56,7 +56,7 @@ const BRAIN_NODES: BrainNode[] = [
     x: 82,
     y: 66,
     connections: ['python', 'github'],
-    accent: '#f59e0b',
+    accent: '#8CCBFF',
   },
   {
     id: 'web',
@@ -67,7 +67,7 @@ const BRAIN_NODES: BrainNode[] = [
     x: 20,
     y: 68,
     connections: ['ai', 'git', 'github'],
-    accent: '#38bdf8',
+    accent: '#8CCBFF',
   },
   {
     id: 'git',
@@ -78,7 +78,7 @@ const BRAIN_NODES: BrainNode[] = [
     x: 42,
     y: 78,
     connections: ['web', 'github', 'python'],
-    accent: '#f59e0b',
+    accent: '#4D8DFF',
   },
   {
     id: 'github',
@@ -89,7 +89,7 @@ const BRAIN_NODES: BrainNode[] = [
     x: 64,
     y: 80,
     connections: ['git', 'cpp', 'web'],
-    accent: '#e11d48',
+    accent: '#8CCBFF',
   },
 ];
 
@@ -112,14 +112,14 @@ export function SkillsUniverseSection() {
     >
       <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <span className="font-mono text-xs tracking-[0.25em] text-[#8b5cf6] uppercase">
+          <span className="font-mono text-xs tracking-[0.25em] text-[#4D8DFF] uppercase">
             04 // SKILLS UNIVERSE
           </span>
-          <h2 className="font-display mt-2 text-3xl font-bold text-white sm:text-5xl">
+          <h2 className="font-display mt-2 text-3xl font-bold text-[#F2F6FC] sm:text-5xl">
             Digital Brain Constellation
           </h2>
         </div>
-        <p className="max-w-md font-mono text-xs text-[#c4b5fd]/80">
+        <p className="max-w-md font-mono text-xs text-[#9EACC3]">
           Hover or tap any node to illuminate neural connections and inspect capabilities.
         </p>
       </div>
@@ -141,8 +141,8 @@ export function SkillsUniverseSection() {
               }}
               className={`rounded-full border px-3.5 py-1 font-mono text-[11px] transition ${
                 isSelected
-                  ? 'border-[#8b5cf6] bg-[#8b5cf6]/25 text-white shadow-[0_0_16px_rgba(139,92,246,0.35)]'
-                  : 'border-white/10 bg-white/[0.03] text-[#c4b5fd]/80 hover:border-white/30 hover:text-white'
+                  ? 'border-[#4D8DFF] bg-[#4D8DFF]/20 text-[#F2F6FC] shadow-[0_0_16px_rgba(77,141,255,0.3)]'
+                  : 'border-[#1D2C46] bg-[#0B1426] text-[#9EACC3] hover:border-[#4D8DFF] hover:text-[#F2F6FC]'
               }`}
             >
               {filter}
@@ -182,7 +182,7 @@ export function SkillsUniverseSection() {
                       y1={node.y}
                       x2={target.x}
                       y2={target.y}
-                      stroke={isLit ? '#f43f5e' : '#8b5cf6'}
+                      stroke={isLit ? '#8CCBFF' : '#4D8DFF'}
                       strokeOpacity={isLit ? 0.85 : 0.25}
                       strokeWidth={isLit ? 0.65 : 0.35}
                       strokeDasharray={isLit ? 'none' : '1.5 1.5'}
@@ -217,12 +217,12 @@ export function SkillsUniverseSection() {
                   }}
                   className={`absolute rounded-full border px-3 py-1.5 font-mono text-[11px] font-semibold whitespace-nowrap transition-all duration-300 sm:px-4 sm:py-2 sm:text-xs ${
                     !matchesFilter
-                      ? 'border-white/10 bg-[#0d071a]/60 text-[#c4b5fd]/35 opacity-45'
+                      ? 'border-[#1D2C46] bg-[#0B1426]/60 text-[#9EACC3]/40 opacity-45'
                       : isActive
-                        ? 'z-20 scale-110 border-white bg-gradient-to-r from-[#e11d48] to-[#8b5cf6] text-white shadow-[0_0_28px_rgba(225,29,72,0.75)]'
+                        ? 'z-20 scale-110 border-[#8CCBFF] bg-gradient-to-r from-[#4D8DFF] to-[#2563EB] text-[#F2F6FC] shadow-[0_0_26px_rgba(77,141,255,0.65)]'
                         : isConnected
-                          ? 'z-10 border-[#a855f7] bg-[#1e0f38]/95 text-white shadow-[0_0_16px_rgba(139,92,246,0.5)]'
-                          : 'border-white/20 bg-[#0d071a]/85 text-[#c4b5fd] hover:border-[#8b5cf6]'
+                          ? 'z-10 border-[#4D8DFF] bg-[#101E35] text-[#F2F6FC] shadow-[0_0_16px_rgba(77,141,255,0.35)]'
+                          : 'border-[#1D2C46] bg-[#0B1426]/90 text-[#9EACC3] hover:border-[#4D8DFF] hover:text-[#F2F6FC]'
                   }`}
                 >
                   {node.name}
@@ -236,8 +236,8 @@ export function SkillsUniverseSection() {
         <div className="cinema-glass flex flex-col justify-between rounded-3xl p-6 lg:col-span-4">
           <div>
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 font-mono text-xs text-[#f59e0b]">
-                <Cpu className="h-4 w-4" />
+              <span className="inline-flex items-center gap-2 font-mono text-xs text-[#8CCBFF]">
+                <Cpu className="h-4 w-4 text-[#4D8DFF]" />
                 {activeNode.category}
               </span>
               <span
@@ -249,23 +249,23 @@ export function SkillsUniverseSection() {
               />
             </div>
 
-            <h3 className="font-display mt-4 text-3xl font-bold text-white">
+            <h3 className="font-display mt-4 text-3xl font-bold text-[#F2F6FC]">
               {activeNode.name}
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-[#ded6f3]/90">
+            <p className="mt-3 text-sm leading-relaxed text-[#9EACC3]">
               {activeNode.description}
             </p>
           </div>
 
-          <div className="mt-6 border-t border-white/10 pt-4">
-            <span className="mb-2 block font-mono text-[11px] text-[#a78bfa] uppercase">
+          <div className="mt-6 border-t border-[#1D2C46] pt-4">
+            <span className="mb-2 block font-mono text-[11px] text-[#8CCBFF] uppercase">
               ADDITIONAL TOOLS &amp; FOUNDATIONS
             </span>
             <div className="flex flex-wrap gap-2">
               {['C', 'VS Code', 'Claude', 'MS Office'].map((tool) => (
                 <span
                   key={tool}
-                  className="rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-[11px] text-[#ddd6fe]"
+                  className="rounded-full border border-[#1D2C46] bg-[#0B1426] px-3 py-1 font-mono text-[11px] text-[#9EACC3]"
                 >
                   {tool}
                 </span>
