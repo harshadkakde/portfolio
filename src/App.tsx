@@ -1,134 +1,85 @@
-import { useCallback, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { MENU_ITEMS, PROFILE, SectionId } from './data/portfolioData';
-import { useKeyboardNav } from './hooks/useKeyboardNav';
-import { useSoundFX } from './hooks/useSoundFX';
+import { useCallback, useEffect, useState } from 'react';
+import { UniverseSection } from './data/portfolioData';
 import { useBackgroundAudio } from './hooks/useBackgroundAudio';
-import { LoadingScreen } from './components/LoadingScreen';
-import { SkylineBackground } from './components/SkylineBackground';
-import { TopHud } from './components/TopHud';
-import { GtaMainMenu } from './components/GtaMainMenu';
-import { HomeSection } from './sections/HomeSection';
+import { UniverseCanvas } from './components/UniverseCanvas';
+import { CinematicNav } from './components/CinematicNav';
+import { HeroSection } from './sections/HeroSection';
+import { ProfilesSection } from './sections/ProfilesSection';
 import { AboutSection } from './sections/AboutSection';
-import { SkillsSection } from './sections/SkillsSection';
-import { ProjectsSection } from './sections/ProjectsSection';
-import { EducationSection } from './sections/EducationSection';
-import { AchievementsSection } from './sections/AchievementsSection';
-import { ContactSection } from './sections/ContactSection';
+import { SkillsUniverseSection } from './sections/SkillsUniverseSection';
+import { ProjectsShowcaseSection } from './sections/ProjectsShowcaseSection';
+import { JourneySection } from './sections/JourneySection';
+import { ContactFinaleSection } from './sections/ContactFinaleSection';
+
+const SECTION_IDS: UniverseSection[] = [
+  'hero',
+  'profiles',
+  'about',
+  'skills',
+  'projects',
+  'journey',
+  'contact',
+];
 
 export function App() {
-  const [loadingDone, setLoadingDone] = useState(false);
-  const [activeView, setActiveView] = useState<SectionId | 'menu'>('menu');
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const { soundEnabled, toggleSound, playSound } = useSoundFX();
-  const { isPlaying: bgAudioPlaying } = useBackgroundAudio(soundEnabled);
+  const [activeSection, setActiveSection] = useState<UniverseSection>('hero');
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  useBackgroundAudio(soundEnabled);
 
-  const handleNavigate = useCallback(
-    (target: SectionId | 'menu') => {
-      if (target === 'menu') {
-        playSound('back');
-      } else {
-        playSound('select');
-        const idx = MENU_ITEMS.findIndex((m) => m.id === target);
-        if (idx >= 0) setSelectedIndex(idx);
-      }
-      setActiveView(target);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    },
-    [playSound]
-  );
+  const handleJump = useCallback((sectionId: UniverseSection) => {
+    setActiveSection(sectionId);
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, []);
 
-  const handleHoverIndex = useCallback(
-    (index: number) => {
-      if (index !== selectedIndex) {
-        setSelectedIndex(index);
-        playSound('hover');
-      }
-    },
-    [playSound, selectedIndex]
-  );
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id as UniverseSection);
+          }
+        }
+      },
+      { rootMargin: '-40% 0px -45% 0px', threshold: 0.05 }
+    );
 
-  useKeyboardNav({
-    itemCount: MENU_ITEMS.length,
-    selectedIndex,
-    onChangeIndex: (next) => {
-      setSelectedIndex(next);
-      playSound('hover');
-    },
-    onSelect: (idx) => {
-      const target = MENU_ITEMS[idx];
-      if (target) handleNavigate(target.id);
-    },
-    onEscape: () => {
-      if (activeView !== 'menu') {
-        handleNavigate('menu');
-      }
-    },
-    disabled: !loadingDone,
-  });
+    for (const id of SECTION_IDS) {
+      const node = document.getElementById(id);
+      if (node) observer.observe(node);
+    }
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#080b08] text-[#e8ede5]">
-      <LoadingScreen onComplete={() => setLoadingDone(true)} />
-      <SkylineBackground />
+    <div className="relative min-h-screen overflow-x-hidden bg-[#05030a] text-[#f3effa]">
+      {/* Real-time Three.js 3D Particle & Neural Core Universe */}
+      <UniverseCanvas />
 
-      <TopHud
-        activeSection={activeView}
+      {/* Subtle Cinematic Film Grain */}
+      <div aria-hidden="true" className="film-grain fixed inset-0 z-10" />
+
+      {/* Floating Chapter Navigation */}
+      <CinematicNav
+        activeSection={activeSection}
+        onJump={handleJump}
         soundEnabled={soundEnabled}
-        onToggleSound={toggleSound}
-        onNavigate={handleNavigate}
+        onToggleSound={() => setSoundEnabled((prev) => !prev)}
       />
 
-      {loadingDone && soundEnabled && !bgAudioPlaying && (
-        <div className="pointer-events-none fixed right-4 bottom-4 z-30 border border-[#f3c64f]/60 bg-[#0b100b]/90 px-3 py-1.5 font-mono text-[11px] text-[#f3c64f] shadow-lg backdrop-blur-sm">
-          TAP ANYWHERE FOR GTA THEME AUDIO
-        </div>
-      )}
-
-      <main className="relative z-10">
-        <AnimatePresence mode="wait">
-          {activeView === 'menu' ? (
-            <motion.div
-              key="menu"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-            >
-              <GtaMainMenu
-                selectedIndex={selectedIndex}
-                onHoverIndex={handleHoverIndex}
-                onSelectSection={handleNavigate}
-              />
-            </motion.div>
-          ) : (
-            <motion.div
-              key={activeView}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25 }}
-              className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10"
-            >
-              {activeView === 'home' && <HomeSection onNavigate={handleNavigate} />}
-              {activeView === 'about' && <AboutSection />}
-              {activeView === 'skills' && <SkillsSection />}
-              {activeView === 'projects' && (
-                <ProjectsSection onMissionInspect={() => playSound('mission')} />
-              )}
-              {activeView === 'education' && <EducationSection />}
-              {activeView === 'achievements' && <AchievementsSection />}
-              {activeView === 'contact' && <ContactSection />}
-            </motion.div>
-          )}
-        </AnimatePresence>
+      {/* Immersive Scroll Storytelling */}
+      <main className="relative z-20">
+        <HeroSection onEnterUniverse={handleJump} />
+        <ProfilesSection onSelectProfile={handleJump} />
+        <AboutSection />
+        <SkillsUniverseSection />
+        <ProjectsShowcaseSection />
+        <JourneySection />
+        <ContactFinaleSection />
       </main>
-
-      <footer className="relative z-10 mt-10 border-t border-[#222e20] bg-[#070a07]/90 px-4 py-5 text-center font-mono text-xs text-[#7c8e77]">
-        <span>
-          {PROFILE.name} • {PROFILE.location} • Built with React, TypeScript, Tailwind CSS, GSAP &amp; Framer Motion
-        </span>
-      </footer>
     </div>
   );
 }

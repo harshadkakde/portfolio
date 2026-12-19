@@ -1,230 +1,230 @@
-export type SectionId =
-  | 'home'
+export type UniverseSection =
+  | 'hero'
+  | 'profiles'
   | 'about'
   | 'skills'
   | 'projects'
-  | 'education'
-  | 'achievements'
+  | 'journey'
   | 'contact';
 
-export interface MenuItem {
-  id: SectionId;
-  label: string;
-  subtitle: string;
-  hudCode: string;
-}
-
-export interface SkillStat {
-  name: string;
-  level: number; // 0-100 GTA stat bar
-  category: 'Programming Languages' | 'Tools & AI Software' | 'Areas of Interest' | 'Core Strengths';
-  tag: string;
-}
-
-export interface ProjectMission {
-  id: string;
-  codeName: string;
+export interface ProfileCardItem {
+  id: 'aiml' | 'software' | 'creative';
   title: string;
-  status: 'ACTIVE MISSION' | 'COMPLETED';
-  difficulty: 'STORY MISSION' | 'AI / ML';
-  summary: string;
-  objectives: string[];
-  technologies: string[];
-  githubUrl: string;
-  liveUrl?: string;
-}
-
-export interface EducationEntry {
-  id: string;
-  degree: string;
-  institution: string;
-  boardOrUniversity: string;
-  period: string;
-  status: string;
-  scoreOrDetail: string;
-  location: string;
-}
-
-export interface CertificationEntry {
-  id: string;
-  title: string;
-  issuer: string;
-  category: 'Technical' | 'Professional';
+  tagline: string;
+  description: string;
+  targetSection: UniverseSection;
+  accentFrom: string;
+  accentTo: string;
+  glowColor: string;
   badge: string;
 }
 
+export interface SkillNode {
+  name: string;
+  category: 'Programming' | 'AI & ML' | 'Development' | 'Tools';
+  detail: string;
+  accent: 'violet' | 'crimson' | 'gold';
+}
+
+export interface FeaturedProject {
+  id: string;
+  episode: string;
+  title: string;
+  subtitle: string;
+  problemSolved: string;
+  highlights: string[];
+  technologies: string[];
+  githubUrl: string;
+  liveUrl?: string;
+  accent: 'crimson' | 'violet' | 'gold';
+}
+
+export interface JourneyMilestone {
+  id: string;
+  year: string;
+  tag: string;
+  title: string;
+  organization: string;
+  description: string;
+  type: 'education' | 'certification' | 'project';
+}
+
 export const PROFILE = {
-  name: 'HARSHAD KAKDE',
-  shortName: 'HARSHAD',
-  role: 'DEVELOPER | AIML STUDENT',
-  headline: 'B.Tech AIML Student & Aspiring AI / Web Developer',
-  location: 'Bhopal, Madhya Pradesh',
+  name: 'Harshad Kakde',
+  upperName: 'HARSHAD KAKDE',
+  role: 'AIML Engineering Student | Aspiring AI Engineer | Developer',
+  heroTagline: 'Building Intelligence. Creating Impact.',
+  heroSubtitle: 'AI/ML Engineer in Progress',
+  location: 'Bhopal, India',
   email: 'harshadkakde66@gmail.com',
   githubUrl: 'https://github.com/harshadkakde',
   githubHandle: 'harshadkakde',
   linkedinUrl: 'https://www.linkedin.com/in/harshad-kakde-446b0b380',
-  passportPhoto: '/images/harshad-passport.jpg',
-  objective:
-    'B.Tech first-year engineering student seeking opportunities to gain hands-on experience, strengthen technical skills, and contribute effectively to academic or entry-level technical projects.',
-  territory: 'GROVE STREET // BHOPAL SECTOR',
-  currentYear: '1st Year B.Tech (AIML)',
-  expectedGraduation: '2029',
+  photo: '/images/harshad-passport.jpg',
+  story:
+    'B.Tech first-year Artificial Intelligence & Machine Learning student at Bansal Institute Of Science & Technology (RGPV University, Bhopal), seeking hands-on opportunities to strengthen my technical foundation and build meaningful AI and software systems.',
+  strengths: [
+    'Problem-Solving',
+    'Communication',
+    'Teamwork',
+    'Adaptability',
+    'Time Management',
+  ],
 } as const;
 
-export const MENU_ITEMS: MenuItem[] = [
+export const NETFLIX_PROFILES: ProfileCardItem[] = [
   {
-    id: 'home',
-    label: 'START GAME',
-    subtitle: 'Enter Los Santos Developer Briefing',
-    hudCode: '00 // INTRO',
+    id: 'aiml',
+    title: 'AI & Machine Learning',
+    tagline: 'Root Cause Intelligence & Applied AI',
+    description:
+      'Exploring machine learning foundations, Python workflows, and AI-driven problem solving.',
+    targetSection: 'skills',
+    accentFrom: '#e11d48',
+    accentTo: '#7c3aed',
+    glowColor: 'rgba(225, 29, 72, 0.45)',
+    badge: 'PROFILE 01',
   },
   {
-    id: 'about',
-    label: 'PLAYER PROFILE',
-    subtitle: 'Identity, Objective & Core Strengths',
-    hudCode: '01 // BIO',
+    id: 'software',
+    title: 'Software Development',
+    tagline: 'Python, C++ & Web Engineering',
+    description:
+      'Building clean, structured software with C++, Python, modern web technologies, and Git.',
+    targetSection: 'projects',
+    accentFrom: '#8b5cf6',
+    accentTo: '#3b82f6',
+    glowColor: 'rgba(139, 92, 246, 0.45)',
+    badge: 'PROFILE 02',
   },
   {
-    id: 'skills',
-    label: 'SKILL STATS',
-    subtitle: 'Languages, Tools & Focus Areas',
-    hudCode: '02 // STATS',
-  },
-  {
-    id: 'projects',
-    label: 'MISSIONS',
-    subtitle: 'Featured Builds & AI Systems',
-    hudCode: '03 // WORK',
-  },
-  {
-    id: 'education',
-    label: 'EDUCATION',
-    subtitle: 'Academic Progression Timeline',
-    hudCode: '04 // LORE',
-  },
-  {
-    id: 'achievements',
-    label: 'ACHIEVEMENTS',
-    subtitle: 'Certifications & Verified Credentials',
-    hudCode: '05 // BADGES',
-  },
-  {
-    id: 'contact',
-    label: 'CONTACT',
-    subtitle: 'Direct Comms, GitHub & LinkedIn',
-    hudCode: '06 // COMMS',
+    id: 'creative',
+    title: 'Creative Projects',
+    tagline: 'Interactive 3D & Storytelling',
+    description:
+      'Crafting memorable digital experiences that combine engineering discipline with cinematic UI.',
+    targetSection: 'journey',
+    accentFrom: '#f59e0b',
+    accentTo: '#e11d48',
+    glowColor: 'rgba(245, 158, 11, 0.4)',
+    badge: 'PROFILE 03',
   },
 ];
 
-export const SKILL_STATS: SkillStat[] = [
-  // Programming Languages
-  { name: 'Python', level: 84, category: 'Programming Languages', tag: 'CS50P Certified' },
-  { name: 'C', level: 78, category: 'Programming Languages', tag: 'Systems & Logic' },
-  { name: 'C++', level: 76, category: 'Programming Languages', tag: 'OOP & Problem Solving' },
+export const SKILL_CONSTELLATION: SkillNode[] = [
+  // Programming
+  { name: 'Python', category: 'Programming', detail: 'Harvard CS50P Certified', accent: 'violet' },
+  { name: 'C++', category: 'Programming', detail: 'OOP & Problem Solving', accent: 'crimson' },
+  { name: 'C', category: 'Programming', detail: 'Core Systems & Logic', accent: 'gold' },
 
-  // Tools & Software
-  { name: 'Claude', level: 86, category: 'Tools & AI Software', tag: 'AI Workflow' },
-  { name: 'MS Office', level: 82, category: 'Tools & AI Software', tag: 'Docs & Presentations' },
+  // AI & ML
+  { name: 'Artificial Intelligence', category: 'AI & ML', detail: 'B.Tech AIML Track', accent: 'crimson' },
+  { name: 'Machine Learning', category: 'AI & ML', detail: 'Foundations & Pattern Analysis', accent: 'violet' },
 
-  // Areas of Interest
-  { name: 'Artificial Intelligence (AI)', level: 88, category: 'Areas of Interest', tag: 'B.Tech AIML' },
-  { name: 'Web Development', level: 80, category: 'Areas of Interest', tag: 'Frontend & Apps' },
-  { name: 'Cloud Computing', level: 72, category: 'Areas of Interest', tag: 'Infrastructure' },
+  // Development
+  { name: 'Web Development', category: 'Development', detail: 'React, TypeScript & Modern UI', accent: 'violet' },
+  { name: 'Git', category: 'Development', detail: 'Version Control', accent: 'gold' },
+  { name: 'GitHub', category: 'Development', detail: '@harshadkakde', accent: 'crimson' },
 
-  // Core Strengths
-  { name: 'Problem-Solving', level: 88, category: 'Core Strengths', tag: 'Analytical' },
-  { name: 'Communication', level: 85, category: 'Core Strengths', tag: 'Presentations' },
-  { name: 'Teamwork', level: 86, category: 'Core Strengths', tag: 'Collaborative' },
-  { name: 'Adaptability', level: 87, category: 'Core Strengths', tag: 'Fast Learner' },
-  { name: 'Time Management', level: 84, category: 'Core Strengths', tag: 'Execution' },
+  // Tools
+  { name: 'VS Code', category: 'Tools', detail: 'Primary IDE', accent: 'violet' },
+  { name: 'Claude', category: 'Tools', detail: 'AI-Assisted Engineering', accent: 'gold' },
+  { name: 'MS Office', category: 'Tools', detail: 'Documentation & Presentations', accent: 'crimson' },
 ];
 
-export const PROJECTS: ProjectMission[] = [
+export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     id: 'grievance-iq',
-    codeName: 'MISSION 01 // GRIEVANCE IQ',
-    title: 'Grievance IQ — AI Powered Root Cause Intelligence & Repeat Complaint Prevention',
-    status: 'ACTIVE MISSION',
-    difficulty: 'AI / ML',
-    summary:
-      'An AI-powered intelligence concept and project focused on identifying root causes behind recurring grievances and preventing repeat complaints through structured pattern analysis.',
-    objectives: [
-      'Analyze incoming complaint patterns to surface underlying root causes rather than surface symptoms.',
-      'Flag repeat complaint clusters early to support faster resolution and preventive action.',
-      'Combine AI-driven reasoning with structured reporting for clear decision-making.',
+    episode: 'FEATURED PRODUCTION // 01',
+    title: 'Grievance IQ',
+    subtitle: 'AI Powered Root Cause Intelligence & Repeat Complaint Prevention',
+    problemSolved:
+      'Organizations often resolve individual complaints superficially without detecting recurring systemic issues. Grievance IQ focuses on identifying root causes behind repeat grievances to enable preventive action.',
+    highlights: [
+      'Structured pattern analysis to surface underlying root causes rather than surface symptoms.',
+      'Early detection of repeat complaint clusters to support faster resolution.',
+      'AI-assisted reasoning paired with clear reporting for decision-makers.',
     ],
-    technologies: ['Python', 'AI / ML', 'Root Cause Analysis', 'Claude'],
+    technologies: ['Python', 'Artificial Intelligence', 'Root Cause Analysis', 'Claude'],
     githubUrl: 'https://github.com/harshadkakde',
+    accent: 'crimson',
+  },
+  {
+    id: 'cinematic-portfolio',
+    episode: 'FEATURED PRODUCTION // 02',
+    title: '3D Cinematic Developer Universe',
+    subtitle: 'Interactive WebGL & Motion-Driven Portfolio Architecture',
+    problemSolved:
+      'Traditional static resumes fail to communicate technical craft and creative direction. This interactive 3D web experience presents projects, skills, and milestones in an immersive, responsive interface.',
+    highlights: [
+      'Real-time Three.js WebGL particle universe with mouse-responsive cinematic lighting.',
+      '3D perspective-tilted profile cards, skill constellation, and scroll-triggered timeline.',
+      'Deployed with continuous integration on GitHub and Vercel.',
+    ],
+    technologies: ['React', 'TypeScript', 'Three.js', 'Tailwind CSS', 'Framer Motion'],
+    githubUrl: 'https://github.com/harshadkakde/portfolio',
+    liveUrl: 'https://portfolio-campusmate4.vercel.app',
+    accent: 'violet',
   },
 ];
 
-export const EDUCATION: EducationEntry[] = [
+export const JOURNEY_MILESTONES: JourneyMilestone[] = [
   {
-    id: 'btech-aiml',
-    degree: 'Bachelor of Technology (B.Tech) — AIML',
-    institution: 'Bansal Institute Of Science & Technology, Bhopal',
-    boardOrUniversity: 'RGPV University',
-    period: '2025 – 2029 (Expected)',
-    status: 'CURRENT // 1ST YEAR',
-    scoreOrDetail: 'Specialization in Artificial Intelligence & Machine Learning',
-    location: 'Bhopal, Madhya Pradesh',
+    id: 'btech',
+    year: '2025 – 2029',
+    tag: 'CURRENT CHAPTER',
+    title: 'B.Tech in Artificial Intelligence & Machine Learning',
+    organization: 'Bansal Institute Of Science & Technology, Bhopal (RGPV University)',
+    description:
+      '1st Year AIML undergraduate building foundations in Python, C++, AI/ML, and modern web engineering.',
+    type: 'education',
+  },
+  {
+    id: 'cs50p',
+    year: 'CERTIFIED',
+    tag: 'HARVARD UNIVERSITY',
+    title: 'CS50 Introduction to Python',
+    organization: 'Harvard University (CS50P)',
+    description:
+      'Completed Harvard’s CS50P curriculum covering Pythonic problem-solving, functions, libraries, unit tests, and OOP.',
+    type: 'certification',
+  },
+  {
+    id: 'grievance-milestone',
+    year: 'PROJECT',
+    tag: 'AI / ML',
+    title: 'Grievance IQ — Root Cause Intelligence',
+    organization: 'Personal AI Project',
+    description:
+      'Designed an AI-powered approach for root cause intelligence and repeat complaint prevention.',
+    type: 'project',
+  },
+  {
+    id: 'saylor',
+    year: 'CERTIFIED',
+    tag: 'SAYLOR ACADEMY',
+    title: 'Professional & Communication Credentials',
+    organization: 'Saylor Academy',
+    description:
+      'Earned certifications in Decision Making, Preparing & Delivering Presentations, Interviewing Skills, and Resume Writing.',
+    type: 'certification',
   },
   {
     id: 'class-12',
-    degree: 'Class 12 (Higher Secondary)',
-    institution: 'Queen Mary Higher Secondary School',
-    boardOrUniversity: 'MP Board',
-    period: 'Completed 2025',
-    status: 'COMPLETED',
-    scoreOrDetail: 'Percentage: 73.00%',
-    location: 'Madhya Pradesh',
+    year: '2025',
+    tag: 'HIGHER SECONDARY',
+    title: 'Class 12 — MP Board (73.00%)',
+    organization: 'Queen Mary Higher Secondary School',
+    description: 'Completed Higher Secondary education before entering B.Tech AIML.',
+    type: 'education',
   },
   {
     id: 'class-10',
-    degree: 'Class 10 (Secondary)',
-    institution: 'Bhansali Vidhya Mandir Public School',
-    boardOrUniversity: 'CBSE',
-    period: 'Completed 2023',
-    status: 'COMPLETED',
-    scoreOrDetail: 'Percentage: 81.00%',
-    location: 'India',
-  },
-];
-
-export const CERTIFICATIONS: CertificationEntry[] = [
-  {
-    id: 'cs50-python',
-    title: 'CS50 Introduction to Python',
-    issuer: 'Harvard University',
-    category: 'Technical',
-    badge: 'HARVARD CS50P',
-  },
-  {
-    id: 'saylor-decision',
-    title: 'Decision Making',
-    issuer: 'Saylor Academy',
-    category: 'Professional',
-    badge: 'SAYLOR ACADEMY',
-  },
-  {
-    id: 'saylor-presentations',
-    title: 'Preparing & Delivering Presentations',
-    issuer: 'Saylor Academy',
-    category: 'Professional',
-    badge: 'SAYLOR ACADEMY',
-  },
-  {
-    id: 'saylor-interviewing',
-    title: 'Interviewing Skills',
-    issuer: 'Saylor Academy',
-    category: 'Professional',
-    badge: 'SAYLOR ACADEMY',
-  },
-  {
-    id: 'saylor-resume',
-    title: 'Resume Writing',
-    issuer: 'Saylor Academy',
-    category: 'Professional',
-    badge: 'SAYLOR ACADEMY',
+    year: '2023',
+    tag: 'SECONDARY',
+    title: 'Class 10 — CBSE (81.00%)',
+    organization: 'Bhansali Vidhya Mandir Public School',
+    description: 'Completed Secondary education with 81.00% under CBSE.',
+    type: 'education',
   },
 ];
