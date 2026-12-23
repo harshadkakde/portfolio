@@ -1,24 +1,31 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
-import { PROFILE, UniverseSection } from '../data/portfolioData';
+import { Menu, UserCheck, X } from 'lucide-react';
+import { PROFILE, UniverseSection, ViewerProfile } from '../data/portfolioData';
 
 interface CinematicNavProps {
   activeSection: UniverseSection;
   onJump: (section: UniverseSection) => void;
+  activeProfile?: ViewerProfile;
+  onOpenProfileGate?: () => void;
 }
 
 const CHAPTERS: { id: UniverseSection; label: string }[] = [
-  { id: 'hero', label: '01 Intro' },
-  { id: 'profiles', label: '02 Profiles' },
+  { id: 'hero', label: '01 Home' },
+  { id: 'profiles', label: '02 Browse' },
   { id: 'about', label: '03 About' },
-  { id: 'skills', label: '04 Universe' },
-  { id: 'projects', label: '05 Originals' },
+  { id: 'skills', label: '04 Skills' },
+  { id: 'projects', label: '05 Projects' },
   { id: 'journey', label: '06 Journey' },
   { id: 'achievements', label: '07 Achievements' },
-  { id: 'contact', label: '08 Finale' },
+  { id: 'contact', label: '08 Contact' },
 ];
 
-export function CinematicNav({ activeSection, onJump }: CinematicNavProps) {
+export function CinematicNav({
+  activeSection,
+  onJump,
+  activeProfile,
+  onOpenProfileGate,
+}: CinematicNavProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -30,10 +37,10 @@ export function CinematicNav({ activeSection, onJump }: CinematicNavProps) {
           onClick={() => onJump('hero')}
           className="flex items-center gap-2.5 text-left focus:outline-none"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#4D8DFF] to-[#8CCBFF] font-display text-xs font-bold tracking-wider text-[#060B18] shadow-[0_0_18px_rgba(77,141,255,0.45)]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#9C5368] to-[#651D32] font-display text-xs font-bold tracking-wider text-[#F4EBDD] shadow-[0_0_18px_rgba(156,83,104,0.45)]">
             HK
           </span>
-          <span className="hidden font-display text-sm font-bold tracking-wider text-[#F2F6FC] sm:inline">
+          <span className="hidden font-display text-sm font-bold tracking-wider text-[#F4EBDD] sm:inline">
             {PROFILE.upperName}
           </span>
         </button>
@@ -52,8 +59,8 @@ export function CinematicNav({ activeSection, onJump }: CinematicNavProps) {
                 onClick={() => onJump(chapter.id)}
                 className={`shrink-0 rounded-full px-2.5 py-1.5 font-mono text-[11px] transition xl:px-3 xl:text-xs ${
                   isActive
-                    ? 'bg-gradient-to-r from-[#4D8DFF] to-[#2563EB] font-semibold text-[#F2F6FC] shadow-[0_0_18px_rgba(77,141,255,0.4)]'
-                    : 'text-[#9EACC3] hover:bg-[#101E35] hover:text-[#F2F6FC]'
+                    ? 'bg-gradient-to-r from-[#651D32] to-[#9C5368] font-semibold text-[#F4EBDD] shadow-[0_0_18px_rgba(156,83,104,0.4)]'
+                    : 'text-[#B8A59D] hover:bg-[#421321] hover:text-[#F4EBDD]'
                 }`}
               >
                 {chapter.label}
@@ -62,14 +69,26 @@ export function CinematicNav({ activeSection, onJump }: CinematicNavProps) {
           })}
         </nav>
 
-        {/* Right Controls: Mobile Menu (Android / Phones) */}
-        <div className="flex items-center gap-2 md:hidden">
+        {/* Right Controls: Profile Switcher + Mobile Menu */}
+        <div className="flex items-center gap-2">
+          {activeProfile && onOpenProfileGate && (
+            <button
+              type="button"
+              onClick={onOpenProfileGate}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#4A2632] bg-[#2A0B16] px-3 py-1.5 font-mono text-[11px] text-[#F4EBDD] transition hover:border-[#C58A9A] hover:bg-[#421321]"
+            >
+              <UserCheck className="h-3.5 w-3.5 text-[#C58A9A]" />
+              <span className="hidden sm:inline">{activeProfile.name}</span>
+              <span className="sm:hidden">Profile</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle chapters menu"
             aria-expanded={mobileOpen}
-            className="inline-flex items-center justify-center rounded-full border border-[#1D2C46] bg-[#0B1426] p-2 text-[#F2F6FC]"
+            className="inline-flex items-center justify-center rounded-full border border-[#4A2632] bg-[#2A0B16] p-2 text-[#F4EBDD] md:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -92,8 +111,8 @@ export function CinematicNav({ activeSection, onJump }: CinematicNavProps) {
                   }}
                   className={`rounded-xl px-3 py-2.5 text-left font-mono text-xs transition ${
                     isActive
-                      ? 'bg-gradient-to-r from-[#4D8DFF] to-[#2563EB] font-semibold text-[#F2F6FC]'
-                      : 'bg-[#0B1426] text-[#9EACC3] hover:bg-[#101E35] hover:text-[#F2F6FC]'
+                      ? 'bg-gradient-to-r from-[#651D32] to-[#9C5368] font-semibold text-[#F4EBDD]'
+                      : 'bg-[#2A0B16] text-[#B8A59D] hover:bg-[#421321] hover:text-[#F4EBDD]'
                   }`}
                 >
                   {chapter.label}

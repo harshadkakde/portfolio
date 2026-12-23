@@ -8,6 +8,25 @@ export type UniverseSection =
   | 'achievements'
   | 'contact';
 
+export type ViewerProfileId =
+  | 'developer'
+  | 'ai-explorer'
+  | 'recruiter'
+  | 'curious-visitor'
+  | 'my-universe';
+
+export interface ViewerProfile {
+  id: ViewerProfileId;
+  name: string;
+  tagline: string;
+  description: string;
+  heroBadge: string;
+  heroFocusNote: string;
+  primaryTarget: UniverseSection;
+  rowOrder: string[];
+  sectionOrder: Array<'about' | 'projects' | 'skills' | 'achievements' | 'journey'>;
+}
+
 export interface ProfileCardItem {
   id: 'aiml' | 'software' | 'creative';
   title: string;
@@ -385,5 +404,366 @@ export const CERTIFICATES: CertificateItem[] = [
     pdfUrl: '/assets/certificates/saylor-prdv103-interviewing-skills.pdf',
     downloadName: 'Harshad-Kakde-Saylor-PRDV103-Interviewing-Skills.pdf',
     accent: 'cyan',
+  },
+];
+
+export const VIEWER_PROFILES: ViewerProfile[] = [
+  {
+    id: 'developer',
+    name: 'Developer',
+    tagline: 'Code, Architecture & Repositories',
+    description:
+      'Explore my projects, programming languages, GitHub repositories, and engineering workflow.',
+    heroBadge: 'DEVELOPER EDITION',
+    heroFocusNote:
+      'Curated for engineers: featuring Grievance IQ, BIST Campus Connect, system architecture, and C++/Python/TypeScript craft.',
+    primaryTarget: 'projects',
+    rowOrder: [
+      'featured-projects',
+      'web-development',
+      'skills-tech',
+      'coding-journey',
+      'featured-experiments',
+      'ai-ml',
+      'achievements-row',
+      'learning-universe',
+    ],
+    sectionOrder: ['projects', 'skills', 'journey', 'achievements', 'about'],
+  },
+  {
+    id: 'ai-explorer',
+    name: 'AI Explorer',
+    tagline: 'Intelligence Systems & ML Foundations',
+    description:
+      'Explore AI/ML projects, root-cause intelligence, experiments, and future AI ambitions.',
+    heroBadge: 'AI EXPLORER EDITION',
+    heroFocusNote:
+      'Curated for AI enthusiasts: spotlighting Grievance IQ, B.Tech AIML coursework, PromptWars AI Buildathon, and Python intelligence.',
+    primaryTarget: 'skills',
+    rowOrder: [
+      'ai-ml',
+      'featured-projects',
+      'featured-experiments',
+      'learning-universe',
+      'skills-tech',
+      'achievements-row',
+      'coding-journey',
+      'web-development',
+    ],
+    sectionOrder: ['skills', 'projects', 'achievements', 'journey', 'about'],
+  },
+  {
+    id: 'recruiter',
+    name: 'Recruiter',
+    tagline: 'Credentials, Skills & Impact',
+    description:
+      'Explore my professional introduction, verified certificates, core skills, and contact links.',
+    heroBadge: 'RECRUITER BRIEFING',
+    heroFocusNote:
+      'Structured overview: verified academic background at BIST Bhopal, Harvard CS50P, Saylor credentials, and real deployed projects.',
+    primaryTarget: 'about',
+    rowOrder: [
+      'featured-projects',
+      'achievements-row',
+      'skills-tech',
+      'coding-journey',
+      'learning-universe',
+      'ai-ml',
+      'web-development',
+      'featured-experiments',
+    ],
+    sectionOrder: ['about', 'achievements', 'projects', 'skills', 'journey'],
+  },
+  {
+    id: 'curious-visitor',
+    name: 'Curious Visitor',
+    tagline: 'Interactive Story Tour',
+    description:
+      'Explore my complete portfolio through an engaging, story-driven cinematic tour.',
+    heroBadge: 'CINEMATIC TOUR',
+    heroFocusNote:
+      'Guided storytelling: discover the person behind the code, standout projects, 3D visual experiments, and milestones.',
+    primaryTarget: 'projects',
+    rowOrder: [
+      'featured-projects',
+      'learning-universe',
+      'featured-experiments',
+      'ai-ml',
+      'coding-journey',
+      'achievements-row',
+      'web-development',
+      'skills-tech',
+    ],
+    sectionOrder: ['about', 'projects', 'journey', 'achievements', 'skills'],
+  },
+  {
+    id: 'my-universe',
+    name: 'My Universe',
+    tagline: 'Full Unfiltered Experience',
+    description:
+      'Explore my complete journey, interests, projects, certificates, and personal developer identity.',
+    heroBadge: 'COMPLETE UNIVERSE',
+    heroFocusNote:
+      'Every chapter unlocked: browse all projects, 3D neural constellation, engineering timeline, and achievement museum freely.',
+    primaryTarget: 'projects',
+    rowOrder: [
+      'featured-projects',
+      'ai-ml',
+      'web-development',
+      'coding-journey',
+      'skills-tech',
+      'achievements-row',
+      'learning-universe',
+      'featured-experiments',
+    ],
+    sectionOrder: ['about', 'skills', 'projects', 'journey', 'achievements'],
+  },
+];
+
+export interface StreamingCardItem {
+  id: string;
+  title: string;
+  category: string;
+  description: string;
+  tags: string[];
+  status?: string;
+  projectId?: string;
+  certificateId?: string;
+  targetSection?: UniverseSection;
+  githubUrl?: string;
+  liveUrl?: string;
+}
+
+export interface StreamingRow {
+  id: string;
+  title: string;
+  subtitle: string;
+  items: StreamingCardItem[];
+}
+
+export const STREAMING_ROWS: StreamingRow[] = [
+  {
+    id: 'featured-projects',
+    title: 'Featured Projects',
+    subtitle: 'Original software & AI builds with source code and live deployments',
+    items: [
+      {
+        id: 'sp-grievance-iq',
+        title: 'Grievance IQ',
+        category: 'AI / Root Cause Intelligence',
+        description:
+          'Identifies recurring complaints, uncovers systemic root causes, and helps prevent repeat issues.',
+        tags: ['Python', 'Artificial Intelligence', 'Claude'],
+        status: 'Active Build',
+        projectId: 'grievance-iq',
+        githubUrl: 'https://github.com/harshadkakde/grievance-iq',
+      },
+      {
+        id: 'sp-bist-campus',
+        title: 'BIST Campus Connect',
+        category: 'Web Application',
+        description:
+          'Unified digital campus companion centralizing notices and student workflows for BIST Bhopal.',
+        tags: ['TypeScript', 'React', 'Vercel'],
+        status: 'Live Production',
+        projectId: 'bist-campus-connect',
+        githubUrl: 'https://github.com/harshadkakde/college_app',
+        liveUrl: 'https://bist-college-campus-connect-campusmate4.vercel.app',
+      },
+      {
+        id: 'sp-cinema-portfolio',
+        title: '3D Developer Universe',
+        category: 'Creative 3D Web',
+        description:
+          'Interactive Three.js & GSAP streaming portfolio showcasing projects, skills, and achievements.',
+        tags: ['React', 'Three.js', 'GSAP'],
+        status: 'Live Production',
+        projectId: 'cinematic-portfolio',
+        githubUrl: 'https://github.com/harshadkakde/portfolio',
+        liveUrl: 'https://portfolio-campusmate4.vercel.app',
+      },
+    ],
+  },
+  {
+    id: 'ai-ml',
+    title: 'AI & Machine Learning',
+    subtitle: 'Intelligent systems, coursework, and AI buildathons',
+    items: [
+      {
+        id: 'ai-grievance',
+        title: 'Root Cause AI Engine',
+        category: 'AI Architecture',
+        description:
+          'Pattern clustering and root-cause reasoning designed inside Grievance IQ.',
+        tags: ['Python', 'AI', 'Clustering'],
+        status: 'Featured',
+        projectId: 'grievance-iq',
+        githubUrl: 'https://github.com/harshadkakde/grievance-iq',
+      },
+      {
+        id: 'ai-promptwars',
+        title: 'PromptWars × DevLinkHub',
+        category: '8-Hour AI Buildathon',
+        description:
+          'Built practical AI solutions under an 8-hour challenge at BIST Bhopal.',
+        tags: ['AI Buildathon', 'Problem Solving', 'BIST'],
+        status: 'Certified',
+        certificateId: 'promptwars-devlinkhub',
+      },
+      {
+        id: 'ai-btech',
+        title: 'B.Tech AIML Track',
+        category: 'Academic Foundation',
+        description:
+          'Pursuing B.Tech in Artificial Intelligence & Machine Learning (2025–2029) at RGPV.',
+        tags: ['AIML', 'Mathematics', 'Algorithms'],
+        status: 'In Progress',
+        targetSection: 'journey',
+      },
+    ],
+  },
+  {
+    id: 'web-development',
+    title: 'Web Development',
+    subtitle: 'Responsive TypeScript, React, and modern UI engineering',
+    items: [
+      {
+        id: 'web-bist',
+        title: 'BIST Campus Connect',
+        category: 'Student Platform',
+        description:
+          'Responsive campus portal built with TypeScript and deployed on Vercel.',
+        tags: ['TypeScript', 'React', 'Responsive UI'],
+        status: 'Live',
+        projectId: 'bist-campus-connect',
+        githubUrl: 'https://github.com/harshadkakde/college_app',
+        liveUrl: 'https://bist-college-campus-connect-campusmate4.vercel.app',
+      },
+      {
+        id: 'web-universe',
+        title: '3D Streaming Interface',
+        category: 'Frontend Architecture',
+        description:
+          'Space Grotesk, Inter & Bebas Neue typography on a Deep Crimson Burgundy UI with Three.js.',
+        tags: ['React', 'Tailwind CSS', 'Motion'],
+        status: 'Live',
+        projectId: 'cinematic-portfolio',
+        githubUrl: 'https://github.com/harshadkakde/portfolio',
+        liveUrl: 'https://portfolio-campusmate4.vercel.app',
+      },
+    ],
+  },
+  {
+    id: 'coding-journey',
+    title: 'Coding Journey',
+    subtitle: 'Key academic and technical milestones',
+    items: JOURNEY_MILESTONES.map((m) => ({
+      id: `jm-${m.id}`,
+      title: m.title,
+      category: `${m.year} • ${m.tag}`,
+      description: m.description,
+      tags: [m.organization],
+      status: m.type.toUpperCase(),
+      targetSection: 'journey' as UniverseSection,
+    })),
+  },
+  {
+    id: 'skills-tech',
+    title: 'Skills & Technologies',
+    subtitle: 'Core languages, AI/ML foundations, and engineering tools',
+    items: SKILL_CONSTELLATION.map((s) => ({
+      id: `sk-${s.name.toLowerCase().replace(/\s+/g, '-')}`,
+      title: s.name,
+      category: s.category,
+      description: s.detail,
+      tags: [s.category],
+      targetSection: 'skills' as UniverseSection,
+    })),
+  },
+  {
+    id: 'achievements-row',
+    title: 'Achievements & Certificates',
+    subtitle: 'Verified participation and course credentials',
+    items: CERTIFICATES.map((c) => ({
+      id: `cert-${c.id}`,
+      title: `${c.issuer} — ${c.title}`,
+      category: c.category,
+      description: `${c.subtitle} (${c.date})`,
+      tags: c.credentialId ? [c.credentialId, c.category] : [c.category],
+      status: 'Verified PDF',
+      certificateId: c.id,
+    })),
+  },
+  {
+    id: 'learning-universe',
+    title: 'My Learning Universe',
+    subtitle: 'Workshops, certifications, and hands-on challenges',
+    items: [
+      {
+        id: 'lu-cs50',
+        title: 'Harvard CS50P Python',
+        category: 'Learning & Development',
+        description:
+          'Completed Harvard University CS50 Introduction to Programming with Python.',
+        tags: ['Python', 'OOP', 'Unit Tests'],
+        status: 'Certified',
+        certificateId: 'harvard-cs50-python',
+      },
+      {
+        id: 'lu-snap',
+        title: 'BharatXR × Snap AR',
+        category: 'AR Workshop',
+        description:
+          'Hands-on Build for Snap workshop creating Augmented Reality lenses in Lens Studio.',
+        tags: ['Snap AR', 'Lens Studio', 'XR'],
+        status: 'Dec 2025',
+        certificateId: 'bharatxr-snap-ar',
+      },
+      {
+        id: 'lu-escape',
+        title: 'Tech Escape Room',
+        category: 'Technical Event',
+        description:
+          'Team Warriors coding & debugging challenge backed by HackerRank, MLSA & Google Ambassador.',
+        tags: ['HackerRank', 'Debugging', 'Team Warriors'],
+        status: '2026',
+        certificateId: 'hackerrank-tech-escape-room',
+      },
+    ],
+  },
+  {
+    id: 'featured-experiments',
+    title: 'Featured Experiments',
+    subtitle: 'Interactive 3D web and AI engineering explorations',
+    items: [
+      {
+        id: 'exp-webgl',
+        title: 'WebGL Spatial Tunnel',
+        category: 'Three.js Experiment',
+        description:
+          'Scroll-driven camera flight through concentric depth rings and responsive particle lighting.',
+        tags: ['Three.js', 'WebGL', 'Camera Flight'],
+        targetSection: 'hero',
+      },
+      {
+        id: 'exp-brain',
+        title: 'Neural Brain Constellation',
+        category: 'Interactive Graph',
+        description:
+          '3D-tilted skill network illuminating synaptic connections across AI, Python, C++, and Web.',
+        tags: ['Framer Motion', 'SVG', '3D Tilt'],
+        targetSection: 'skills',
+      },
+      {
+        id: 'exp-clusters',
+        title: 'Repeat Complaint Detection',
+        category: 'AI Pattern Logic',
+        description:
+          'Structured root-cause intelligence workflow for surfacing recurring organizational issues.',
+        tags: ['Python', 'Root Cause', 'AI'],
+        projectId: 'grievance-iq',
+        githubUrl: 'https://github.com/harshadkakde/grievance-iq',
+      },
+    ],
   },
 ];

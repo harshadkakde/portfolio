@@ -1,36 +1,41 @@
 @import "tailwindcss";
 
 :root {
-  --bg-main: #060B18;
-  --bg-secondary: #0B1426;
-  --bg-section: #101E35;
-  --accent-primary: #4D8DFF;
-  --accent-secondary: #8CCBFF;
-  --text-main: #F2F6FC;
-  --text-secondary: #9EACC3;
-  --border-midnight: #1D2C46;
+  --bg-main: #19080D;
+  --bg-deep: #2A0B16;
+  --bg-section: #421321;
+  --accent-wine: #651D32;
+  --accent-rose: #9C5368;
+  --text-ivory: #F4EBDD;
+  --text-cream: #E6D8C8;
+  --text-muted: #B8A59D;
+  --border-burgundy: #4A2632;
+  --highlight-rose: #C58A9A;
 }
 
 @theme {
-  --font-display: "Google Sans", system-ui, -apple-system, sans-serif;
-  --font-sans: "Google Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "Google Sans", "JetBrains Mono", system-ui, sans-serif;
+  --font-cinema: "Bebas Neue", "Space Grotesk", system-ui, sans-serif;
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Inter", system-ui, -apple-system, sans-serif;
 
-  --color-obsidian: #060B18;
-  --color-midnight: #0B1426;
-  --color-section: #101E35;
-  --color-accent-primary: #4D8DFF;
-  --color-accent-secondary: #8CCBFF;
-  --color-text-main: #F2F6FC;
-  --color-text-secondary: #9EACC3;
-  --color-border-midnight: #1D2C46;
+  --color-obsidian: #19080D;
+  --color-burgundy-deep: #2A0B16;
+  --color-burgundy-crimson: #421321;
+  --color-wine: #651D32;
+  --color-rose-muted: #9C5368;
+  --color-ivory: #F4EBDD;
+  --color-cream: #E6D8C8;
+  --color-muted: #B8A59D;
+  --color-border-burgundy: #4A2632;
+  --color-highlight: #C58A9A;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     background-color: var(--bg-main);
-    color: var(--text-main);
+    color: var(--text-ivory);
     font-family: var(--font-sans);
     overflow-x: hidden;
   }
@@ -39,11 +44,11 @@
     overflow-x: hidden;
     font-family: var(--font-sans);
     background:
-      radial-gradient(circle at 18% 12%, rgba(77, 141, 255, 0.12), transparent 45%),
-      radial-gradient(circle at 82% 24%, rgba(140, 203, 255, 0.08), transparent 45%),
-      radial-gradient(circle at 50% 85%, rgba(16, 30, 53, 0.55), transparent 55%),
+      radial-gradient(circle at 18% 12%, rgba(101, 29, 50, 0.34), transparent 46%),
+      radial-gradient(circle at 82% 24%, rgba(156, 83, 104, 0.16), transparent 46%),
+      radial-gradient(circle at 50% 85%, rgba(66, 19, 33, 0.45), transparent 55%),
       var(--bg-main);
-    color: var(--text-main);
+    color: var(--text-ivory);
     min-height: 100vh;
   }
 
@@ -52,20 +57,20 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #060B18;
+    background: #19080D;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #1D2C46;
+    background: #4A2632;
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, #4D8DFF, #8CCBFF);
+    background: linear-gradient(180deg, #9C5368, #C58A9A);
   }
 
   :focus-visible {
-    outline: 2px solid #8CCBFF;
+    outline: 2px solid #C58A9A;
     outline-offset: 3px;
   }
 }
@@ -74,24 +79,29 @@
   font-family: var(--font-display);
 }
 
+.font-cinema {
+  font-family: var(--font-cinema);
+  letter-spacing: 0.04em;
+}
+
 .cinema-glass {
   background: linear-gradient(
     145deg,
-    rgba(16, 30, 53, 0.78) 0%,
-    rgba(11, 20, 38, 0.9) 100%
+    rgba(66, 19, 33, 0.62) 0%,
+    rgba(42, 11, 22, 0.86) 100%
   );
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid #1D2C46;
+  border: 1px solid #4A2632;
   box-shadow:
-    0 24px 60px rgba(3, 7, 18, 0.72),
-    inset 0 1px 0 rgba(140, 203, 255, 0.09);
+    0 24px 60px rgba(15, 4, 8, 0.72),
+    inset 0 1px 0 rgba(244, 235, 221, 0.08);
 }
 
 .cinema-title-glow {
   text-shadow:
-    0 0 28px rgba(77, 141, 255, 0.32),
-    0 0 56px rgba(140, 203, 255, 0.16);
+    0 0 28px rgba(156, 83, 104, 0.35),
+    0 0 56px rgba(101, 29, 50, 0.25);
 }
 
 .preserve-3d {

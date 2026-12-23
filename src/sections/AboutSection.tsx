@@ -44,7 +44,7 @@ export function AboutSection() {
           className="lg:col-span-5"
         >
           <Tilt3DCard intensity={10}>
-            <div className="cinema-glass relative overflow-hidden rounded-3xl border border-[#1D2C46] p-4">
+            <div className="cinema-glass relative overflow-hidden rounded-3xl border border-[#4A2632] p-4">
               <div className="relative overflow-hidden rounded-2xl">
                 <img
                   src={PROFILE.photo}
@@ -53,24 +53,24 @@ export function AboutSection() {
                   decoding="async"
                   className="h-80 w-full object-cover object-top sm:h-[410px]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#060B18] via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#19080D] via-transparent to-transparent" />
                 <div className="absolute right-4 bottom-4 left-4">
-                  <span className="inline-block rounded-full bg-gradient-to-r from-[#4D8DFF] to-[#2563EB] px-3 py-0.5 font-mono text-[10px] font-semibold tracking-widest text-[#F2F6FC] uppercase">
+                  <span className="inline-block rounded-full bg-gradient-to-r from-[#651D32] to-[#9C5368] px-3 py-0.5 font-mono text-[10px] font-semibold tracking-widest text-[#F4EBDD] uppercase">
                     B.TECH AIML • 1ST YEAR
                   </span>
-                  <h3 className="font-display mt-2 text-2xl font-bold text-[#F2F6FC]">
+                  <h3 className="font-display mt-2 text-2xl font-bold text-[#F4EBDD]">
                     {PROFILE.name}
                   </h3>
                 </div>
               </div>
 
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-xs text-[#9EACC3]">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-xs text-[#B8A59D]">
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-[#4D8DFF]" />
+                  <MapPin className="h-3.5 w-3.5 text-[#C58A9A]" />
                   {PROFILE.location}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <GraduationCap className="h-3.5 w-3.5 text-[#8CCBFF]" />
+                  <GraduationCap className="h-3.5 w-3.5 text-[#C58A9A]" />
                   Class of 2029
                 </span>
               </div>
@@ -81,12 +81,12 @@ export function AboutSection() {
         {/* Editorial Storytelling & Interactive Lenses */}
         <div className="space-y-6 lg:col-span-7">
           <div>
-            <span className="font-mono text-xs tracking-[0.25em] text-[#4D8DFF] uppercase">
+            <span className="font-mono text-xs tracking-[0.25em] text-[#C58A9A] uppercase">
               03 // THE ORIGIN STORY
             </span>
-            <h2 className="font-display mt-2 text-3xl font-bold text-[#F2F6FC] sm:text-5xl">
+            <h2 className="font-display mt-2 text-3xl font-bold text-[#F4EBDD] sm:text-5xl">
               Curious Mind.{' '}
-              <span className="bg-gradient-to-r from-[#4D8DFF] to-[#8CCBFF] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#C58A9A] to-[#F4EBDD] bg-clip-text text-transparent">
                 Engineering Focus.
               </span>
             </h2>
@@ -103,8 +103,8 @@ export function AboutSection() {
                   onClick={() => setActiveLens(lens.id)}
                   className={`rounded-full border px-4 py-1.5 font-mono text-xs transition ${
                     selected
-                      ? 'border-[#4D8DFF] bg-[#4D8DFF]/20 text-[#F2F6FC] shadow-[0_0_16px_rgba(77,141,255,0.28)]'
-                      : 'border-[#1D2C46] bg-[#0B1426] text-[#9EACC3] hover:border-[#4D8DFF] hover:text-[#F2F6FC]'
+                      ? 'border-[#9C5368] bg-[#651D32]/50 text-[#F4EBDD] shadow-[0_0_16px_rgba(156,83,104,0.3)]'
+                      : 'border-[#4A2632] bg-[#2A0B16] text-[#B8A59D] hover:border-[#9C5368] hover:text-[#F4EBDD]'
                   }`}
                 >
                   {lens.label}
@@ -120,7 +120,7 @@ export function AboutSection() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.25 }}
-              className="min-h-[84px] text-base leading-relaxed text-[#9EACC3] sm:text-lg"
+              className="min-h-[84px] text-base leading-relaxed text-[#E6D8C8] sm:text-lg"
             >
               {currentLens.text}
             </motion.p>
@@ -128,9 +128,9 @@ export function AboutSection() {
 
           {/* Interactive Core Traits */}
           <div className="cinema-glass rounded-2xl p-5">
-            <div className="mb-3 flex items-center justify-between font-mono text-xs text-[#9EACC3]">
+            <div className="mb-3 flex items-center justify-between font-mono text-xs text-[#B8A59D]">
               <span>CORE TRAITS // INTERACTIVE</span>
-              <span className="text-[#8CCBFF]">{activeStrength}</span>
+              <span className="text-[#C58A9A]">{activeStrength}</span>
             </div>
             <div className="flex flex-wrap gap-2">
               {PROFILE.strengths.map((trait) => {
@@ -142,8 +142,8 @@ export function AboutSection() {
                     onClick={() => setActiveStrength(trait)}
                     className={`rounded-full border px-3.5 py-1.5 font-mono text-xs transition ${
                       isSelected
-                        ? 'border-[#4D8DFF] bg-[#4D8DFF]/20 text-[#F2F6FC] shadow-[0_0_16px_rgba(77,141,255,0.32)]'
-                        : 'border-[#1D2C46] bg-[#0B1426] text-[#9EACC3] hover:border-[#4D8DFF] hover:text-[#F2F6FC]'
+                        ? 'border-[#9C5368] bg-[#651D32]/50 text-[#F4EBDD] shadow-[0_0_16px_rgba(156,83,104,0.32)]'
+                        : 'border-[#4A2632] bg-[#2A0B16] text-[#B8A59D] hover:border-[#9C5368] hover:text-[#F4EBDD]'
                     }`}
                   >
                     {trait}
@@ -158,7 +158,7 @@ export function AboutSection() {
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#4D8DFF]/50 bg-[#4D8DFF]/15 px-5 py-2.5 font-mono text-xs font-semibold text-[#F2F6FC] transition hover:bg-[#4D8DFF]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#9C5368]/60 bg-[#651D32]/40 px-5 py-2.5 font-mono text-xs font-semibold text-[#F4EBDD] transition hover:bg-[#651D32]"
             >
               <Github className="h-4 w-4" />
               github.com/{PROFILE.githubHandle}
@@ -167,7 +167,7 @@ export function AboutSection() {
               href={PROFILE.linkedinUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#1D2C46] bg-[#0B1426] px-5 py-2.5 font-mono text-xs font-semibold text-[#8CCBFF] transition hover:border-[#8CCBFF] hover:bg-[#101E35]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#4A2632] bg-[#2A0B16] px-5 py-2.5 font-mono text-xs font-semibold text-[#E6D8C8] transition hover:border-[#C58A9A] hover:bg-[#421321]"
             >
               <Linkedin className="h-4 w-4" />
               LinkedIn Profile

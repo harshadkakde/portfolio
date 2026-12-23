@@ -8,9 +8,9 @@ import { JOURNEY_MILESTONES, JourneyMilestone } from '../data/portfolioData';
 gsap.registerPlugin(ScrollTrigger);
 
 function MilestoneIcon({ type }: { type: JourneyMilestone['type'] }) {
-  if (type === 'certification') return <Award className="h-4 w-4 text-[#8CCBFF]" />;
-  if (type === 'project') return <Rocket className="h-4 w-4 text-[#4D8DFF]" />;
-  return <GraduationCap className="h-4 w-4 text-[#8CCBFF]" />;
+  if (type === 'certification') return <Award className="h-4 w-4 text-[#C58A9A]" />;
+  if (type === 'project') return <Rocket className="h-4 w-4 text-[#C58A9A]" />;
+  return <GraduationCap className="h-4 w-4 text-[#C58A9A]" />;
 }
 
 export function JourneySection() {
@@ -52,10 +52,10 @@ export function JourneySection() {
       className="relative mx-auto max-w-5xl px-4 py-20 sm:px-8"
     >
       <div className="mb-12 text-center">
-        <span className="font-mono text-xs tracking-[0.25em] text-[#4D8DFF] uppercase">
+        <span className="font-mono text-xs tracking-[0.25em] text-[#C58A9A] uppercase">
           06 // EPISODE TIMELINE
         </span>
-        <h2 className="font-display mt-2 text-3xl font-bold text-[#F2F6FC] sm:text-5xl">
+        <h2 className="font-display mt-2 text-3xl font-bold text-[#F4EBDD] sm:text-5xl">
           My Engineering Journey
         </h2>
       </div>
@@ -64,12 +64,12 @@ export function JourneySection() {
       <div className="relative space-y-5 pl-9">
         <div
           aria-hidden="true"
-          className="absolute top-2 bottom-2 left-3.5 w-[2px] bg-[#1D2C46]"
+          className="absolute top-2 bottom-2 left-3.5 w-[2px] bg-[#4A2632]"
         />
         <div
           ref={railRef}
           aria-hidden="true"
-          className="absolute top-2 bottom-2 left-3.5 w-[2px] bg-gradient-to-b from-[#4D8DFF] via-[#8CCBFF] to-[#1D2C46] shadow-[0_0_16px_rgba(77,141,255,0.55)]"
+          className="absolute top-2 bottom-2 left-3.5 w-[2px] bg-gradient-to-b from-[#9C5368] via-[#C58A9A] to-[#4A2632] shadow-[0_0_16px_rgba(156,83,104,0.55)]"
         />
 
         {JOURNEY_MILESTONES.map((item, idx) => {
@@ -87,33 +87,33 @@ export function JourneySection() {
               onClick={() => setActiveId(item.id)}
               className={`cinema-glass relative block w-full rounded-2xl p-6 text-left transition-all duration-300 ${
                 isFocused
-                  ? 'border-[#4D8DFF] shadow-[0_0_30px_rgba(77,141,255,0.22)]'
-                  : 'border-[#1D2C46] opacity-90 hover:opacity-100'
+                  ? 'border-[#9C5368] shadow-[0_0_30px_rgba(156,83,104,0.28)]'
+                  : 'border-[#4A2632] opacity-90 hover:opacity-100'
               }`}
             >
               <span
-                className={`absolute top-7 -left-[28px] h-4 w-4 rounded-full border-2 border-[#060B18] transition-transform duration-300 ${
+                className={`absolute top-7 -left-[28px] h-4 w-4 rounded-full border-2 border-[#19080D] transition-transform duration-300 ${
                   isFocused
-                    ? 'scale-125 bg-[#8CCBFF] shadow-[0_0_14px_#4D8DFF]'
-                    : 'bg-[#4D8DFF]'
+                    ? 'scale-125 bg-[#F4EBDD] shadow-[0_0_14px_#C58A9A]'
+                    : 'bg-[#9C5368]'
                 }`}
               />
 
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#1D2C46] bg-[#0B1426] px-3 py-0.5 font-mono text-[11px] text-[#8CCBFF]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#4A2632] bg-[#2A0B16] px-3 py-0.5 font-mono text-[11px] text-[#E6D8C8]">
                   <MilestoneIcon type={item.type} />
                   {item.tag}
                 </span>
-                <span className="font-mono text-xs text-[#9EACC3]">{item.year}</span>
+                <span className="font-mono text-xs text-[#B8A59D]">{item.year}</span>
               </div>
 
-              <h3 className="font-display mt-3 text-xl font-bold text-[#F2F6FC] sm:text-2xl">
+              <h3 className="font-display mt-3 text-xl font-bold text-[#F4EBDD] sm:text-2xl">
                 {item.title}
               </h3>
-              <p className="mt-1 font-mono text-xs text-[#4D8DFF]">
+              <p className="mt-1 font-mono text-xs text-[#C58A9A]">
                 {item.organization}
               </p>
-              <p className="mt-3 text-sm leading-relaxed text-[#9EACC3]">
+              <p className="mt-3 text-sm leading-relaxed text-[#E6D8C8]/90">
                 {item.description}
               </p>
             </motion.button>

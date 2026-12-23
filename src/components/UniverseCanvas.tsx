@@ -8,19 +8,19 @@ interface UniverseCanvasProps {
 }
 
 const SECTION_COLORS: Record<UniverseSection, { primary: number; secondary: number }> = {
-  hero: { primary: 0x4d8dff, secondary: 0x8ccbff },
-  profiles: { primary: 0x8ccbff, secondary: 0x4d8dff },
-  about: { primary: 0x4d8dff, secondary: 0x2563eb },
-  skills: { primary: 0x8ccbff, secondary: 0x4d8dff },
-  projects: { primary: 0x4d8dff, secondary: 0x38bdf8 },
-  journey: { primary: 0x8ccbff, secondary: 0x1d4ed8 },
-  achievements: { primary: 0x4d8dff, secondary: 0x8ccbff },
-  contact: { primary: 0x2563eb, secondary: 0x8ccbff },
+  hero: { primary: 0x9c5368, secondary: 0xf4ebdd },
+  profiles: { primary: 0xc58a9a, secondary: 0x651d32 },
+  about: { primary: 0x9c5368, secondary: 0x421321 },
+  skills: { primary: 0xc58a9a, secondary: 0x9c5368 },
+  projects: { primary: 0x9c5368, secondary: 0xe6d8c8 },
+  journey: { primary: 0xc58a9a, secondary: 0x651d32 },
+  achievements: { primary: 0x9c5368, secondary: 0xf4ebdd },
+  contact: { primary: 0x651d32, secondary: 0xc58a9a },
 };
 
 /**
  * Interactive Three.js 3D background universe featuring:
- * - Atmospheric 3D particle starfield in neon violet, crimson & gold
+ * - Atmospheric 3D particle starfield in crimson wine, muted rose & warm ivory
  * - 3D spatial depth tunnel rings that the camera glides through on scroll
  * - Floating geometric neural core with wireframe + inner glow
  * - Cinematic camera fly-in when entering the universe
@@ -49,7 +49,7 @@ export function UniverseCanvas({
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x060b18, 0.042);
+    scene.fog = new THREE.FogExp2(0x19080d, 0.042);
 
     const camera = new THREE.PerspectiveCamera(
       55,
@@ -66,7 +66,7 @@ export function UniverseCanvas({
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.35 : 1.75));
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setClearColor(0x060b18, 0);
+    renderer.setClearColor(0x19080d, 0);
     container.appendChild(renderer.domElement);
 
     // 1. Atmospheric 3D Particle Starfield
@@ -75,11 +75,11 @@ export function UniverseCanvas({
     const colors = new Float32Array(particleCount * 3);
 
     const palette = [
-      new THREE.Color('#4D8DFF'),
-      new THREE.Color('#8CCBFF'),
-      new THREE.Color('#1D4ED8'),
-      new THREE.Color('#60A5FA'),
-      new THREE.Color('#DCEBFF'),
+      new THREE.Color('#9C5368'),
+      new THREE.Color('#C58A9A'),
+      new THREE.Color('#651D32'),
+      new THREE.Color('#F4EBDD'),
+      new THREE.Color('#E6D8C8'),
     ];
 
     for (let i = 0; i < particleCount; i++) {
@@ -117,8 +117,8 @@ export function UniverseCanvas({
 
     const outerGeo = new THREE.IcosahedronGeometry(2.6, 1);
     const outerMat = new THREE.MeshStandardMaterial({
-      color: 0x4d8dff,
-      emissive: 0x101e35,
+      color: 0x9c5368,
+      emissive: 0x421321,
       emissiveIntensity: 0.7,
       wireframe: true,
       transparent: true,
@@ -129,20 +129,20 @@ export function UniverseCanvas({
 
     const innerGeo = new THREE.OctahedronGeometry(1.35, 0);
     const innerMat = new THREE.MeshStandardMaterial({
-      color: 0x8ccbff,
-      emissive: 0x1e3a8a,
+      color: 0xc58a9a,
+      emissive: 0x651d32,
       emissiveIntensity: 0.6,
-      roughness: 0.25,
-      metalness: 0.85,
+      roughness: 0.28,
+      metalness: 0.8,
     });
     const innerMesh = new THREE.Mesh(innerGeo, innerMat);
     coreGroup.add(innerMesh);
 
     const ringGeo = new THREE.TorusGeometry(3.5, 0.02, 16, 100);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: 0x8ccbff,
+      color: 0xe6d8c8,
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.24,
     });
     const ringMesh = new THREE.Mesh(ringGeo, ringMat);
     ringMesh.rotation.x = Math.PI / 2.6;
@@ -152,9 +152,9 @@ export function UniverseCanvas({
     const tunnelRings: THREE.Mesh[] = [];
     const tunnelGeo = new THREE.TorusGeometry(7.5, 0.015, 8, 96);
     const tunnelMat = new THREE.MeshBasicMaterial({
-      color: 0x4d8dff,
+      color: 0x9c5368,
       transparent: true,
-      opacity: 0.14,
+      opacity: 0.16,
     });
 
     for (let i = 0; i < 4; i++) {
@@ -165,19 +165,19 @@ export function UniverseCanvas({
     }
 
     // 4. Mouse-Responsive & Section-Reactive Cinematic Lighting
-    const ambient = new THREE.AmbientLight(0x101e35, 1.35);
+    const ambient = new THREE.AmbientLight(0x421321, 1.35);
     scene.add(ambient);
 
-    const primaryLight = new THREE.PointLight(0x4d8dff, 20, 34);
+    const primaryLight = new THREE.PointLight(0x9c5368, 20, 34);
     primaryLight.position.set(-5, 4, 6);
     scene.add(primaryLight);
 
-    const secondaryLight = new THREE.PointLight(0x8ccbff, 16, 34);
+    const secondaryLight = new THREE.PointLight(0xf4ebdd, 14, 34);
     secondaryLight.position.set(5, -3, 5);
     scene.add(secondaryLight);
 
-    const targetPrimaryColor = new THREE.Color(0x4d8dff);
-    const targetSecondaryColor = new THREE.Color(0x8ccbff);
+    const targetPrimaryColor = new THREE.Color(0x9c5368);
+    const targetSecondaryColor = new THREE.Color(0xf4ebdd);
 
     let mouseX = 0;
     let mouseY = 0;
